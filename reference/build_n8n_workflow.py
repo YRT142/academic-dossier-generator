@@ -1,5 +1,4 @@
 import json
-import uuid
 
 # Read backend JS modules
 with open("backend/validation.js", "r", encoding="utf-8") as f:
@@ -21,7 +20,10 @@ validate_normalize_code = f"""// 1. Inlined Validation and Data Normalization lo
 {normalizer_js}
 
 // n8n Item processing
-const inputData = $json;
+let inputData = ($json.body !== undefined && $json.body !== null) ? $json.body : $json;
+if (typeof inputData === 'string') {{
+  try {{ inputData = JSON.parse(inputData); }} catch (_) {{}}
+}}
 const validationResult = validateDossierInput(inputData);
 
 if (validationResult.errors && validationResult.errors.length > 0) {{
@@ -79,19 +81,19 @@ workflow = {
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": str(uuid.uuid4()),
+      "id": "2382132e-22c1-4038-9e65-d5259d5edbf6",
       "name": "Webhook Trigger",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
       "position": [240, 300],
-      "webhookId": "academic-dossier-webhook"
+      "webhookId": "c3e00196-db38-4f10-bcba-2838093901bb"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": validate_normalize_code
       },
-      "id": str(uuid.uuid4()),
+      "id": "992923e2-5a8f-48d7-82f4-d56fbce1fcb3",
       "name": "Validate & Normalize Input",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -119,7 +121,7 @@ workflow = {
           "combinator": "and"
         }
       },
-      "id": str(uuid.uuid4()),
+      "id": "b0226727-f79a-4929-bfdb-01da0900c4e3",
       "name": "Is Input Valid?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
@@ -130,7 +132,7 @@ workflow = {
         "mode": "runOnceForEachItem",
         "jsCode": calc_code
       },
-      "id": str(uuid.uuid4()),
+      "id": "051863b2-433c-4f3a-8bc8-7bd14f037f8b",
       "name": "Run Attainment Calculations",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -141,7 +143,7 @@ workflow = {
         "mode": "runOnceForEachItem",
         "jsCode": report_code
       },
-      "id": str(uuid.uuid4()),
+      "id": "6652faad-88cc-4e0a-8d75-9bf18497ffd1",
       "name": "Generate Dossier HTML",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -162,7 +164,7 @@ workflow = {
           }
         }
       },
-      "id": str(uuid.uuid4()),
+      "id": "fc5ae811-091c-4d03-94e2-cde6bfdf2e37",
       "name": "Respond with Dossier HTML",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -176,7 +178,7 @@ workflow = {
           "responseCode": 400
         }
       },
-      "id": str(uuid.uuid4()),
+      "id": "a3bd9c0a-8860-400c-b299-b2520b2cc30a",
       "name": "Respond with Validation Error",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
@@ -248,11 +250,11 @@ workflow = {
       ]
     }
   },
-  "active": False,
+  "active": True,
   "settings": {
     "executionOrder": "v1"
   },
-  "versionId": str(uuid.uuid4()),
+  "versionId": "b27535f7-4c4a-41b3-b019-b350c71dec67",
   "meta": {
     "instanceId": "academic-dossier-generator"
   },

@@ -989,7 +989,7 @@ function generateReport(data, calcResults) {
   ${poAttainmentSection(calcResults, data.attainmentConfig)}
   ${pageBreak()}
 
-  ${gapSection(data.gapActions)}
+  ${gapSection(calcResults?.recommendedActions || data.gapActions)}
   ${pageBreak()}
 
   ${finalSection(data.finalComments, calcResults)}

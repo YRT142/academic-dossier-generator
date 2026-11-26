@@ -160,6 +160,32 @@ function normalizeMapping(raw) {
 // ---------------------------------------------------------------------------
 
 function normalizeAssessment(raw) {
+  let marks = raw?.studentMarks;
+  if ((!marks || (Array.isArray(marks) && marks.length === 0)) && raw?.csvContent && typeof raw.csvContent === 'string') {
+    const parseFn = typeof parseCSV === 'function' ? parseCSV : (typeof require !== 'undefined' ? require('./validation.js').parseCSV : null);
+    if (parseFn) {
+      const parsed = parseFn(raw.csvContent);
+      marks = (parsed.rows || []).map(row => {
+        const sId = row['studentId'] || row['Roll No'] || row['RollNo'] || row['ID'] || (parsed.headers ? row[parsed.headers[0]] : '');
+        const sName = row['studentName'] || row['Name'] || row['Student Name'] || (parsed.headers && parsed.headers[1] ? row[parsed.headers[1]] : '');
+        const total = Number(row['totalMarks'] || row['Total'] || row['Marks'] || NaN);
+        const obj = {
+          studentId: safeString(sId),
+          studentName: safeString(sName),
+          totalMarks: Number.isFinite(total) ? total : undefined,
+          obtainedMarks: Number.isFinite(total) ? total : undefined,
+        };
+        for (const [k, v] of Object.entries(row)) {
+          if (/^CO\d+$/i.test(k.trim())) {
+            const num = safeNumber(v);
+            if (num !== null) obj[k.trim().toUpperCase()] = num;
+          }
+        }
+        return obj;
+      });
+    }
+  }
+
   return {
     name: safeString(raw?.name),
     type: safeString(raw?.type, 'Direct'),
@@ -169,7 +195,7 @@ function normalizeAssessment(raw) {
     isIndirect: Boolean(raw?.isIndirect),
     weight: safeNumber(raw?.weight),       // weightage for CO attainment
     coMaxMarks: normalizeCOMaxMarks(raw?.coMaxMarks),
-    studentMarks: normalizeStudentMarks(raw?.studentMarks),
+    studentMarks: normalizeStudentMarks(marks),
     aggregateMarks: raw?.aggregateMarks ?? null,  // pre-computed if student-wise not available
   };
 }

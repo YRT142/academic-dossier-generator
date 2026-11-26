@@ -1,7 +1,8 @@
 /**
  * Academic Course Dossier Generator - Frontend Application
- * Handles user interactions, form serialization, dynamic tables, CSV import,
- * validation, client-side fallback calculation, and n8n webhook integration.
+ * STRICT n8n-ONLY BACKEND ARCHITECTURE
+ * All validation, calculations, normalizations, and report generation
+ * are strictly executed inside the n8n workflow engine.
  */
 
 // Embedded 57-Page Reference Sample Dataset (Foundations of Data Science - 243AI5-11)
@@ -2960,6 +2961,7 @@ const ALL_COLUMNS = [...ALL_POS, ...ALL_PSOS];
 // Application state
 let currentAssessmentCSV = null;
 let currentCSVIndex = -1;
+let currentCSVRawText = '';
 
 // ============================================================
 // Initialization
@@ -2972,7 +2974,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initDefaultData() {
-  // Initialize with empty or default structure if nothing exists
   const saved = localStorage.getItem('dossier_draft');
   if (saved) {
     try {
@@ -3030,7 +3031,6 @@ function setupSectionNavigation() {
     navContainer.appendChild(link);
   });
 
-  // Scroll spy
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(sec => {
@@ -3273,7 +3273,6 @@ function addAbcRow(data = {}) {
 function addBloomsRow(data = {}) {
   const tbody = document.getElementById('bloomsTableBody');
   const tr = document.createElement('tr');
-  const cos = getEnteredCOList();
   const selectedCO = Array.isArray(data.coMapping) ? data.coMapping.join(', ') : (data.coMapping || 'CO1');
 
   tr.innerHTML = `
@@ -3392,7 +3391,8 @@ function addAssessment(data = null) {
     weight: 20,
     maxMarks: 20,
     coMaxMarks: {},
-    studentMarks: []
+    studentMarks: [],
+    csvContent: ''
   };
 
   assessmentListState.push(initial);
@@ -3418,6 +3418,10 @@ function renderSingleAssessment(index) {
       </div>
     `;
   }).join('');
+
+  const countDisplay = (a.studentMarks && a.studentMarks.length > 0)
+    ? `${a.studentMarks.length} students`
+    : (a.csvContent ? 'CSV Loaded (Pending n8n processing)' : '0 students');
 
   card.innerHTML = `
     <div class="assessment-header">
@@ -3458,16 +3462,15 @@ function renderSingleAssessment(index) {
 
     <div style="padding: 12px 0; border-top: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
       <div>
-        <strong>Student Records:</strong> <span class="student-count-badge" id="student-count-${index}">${a.studentMarks ? a.studentMarks.length : 0} students</span>
+        <strong>Student Records:</strong> <span class="student-count-badge" id="student-count-${index}">${countDisplay}</span>
       </div>
       <div style="display:flex; gap:8px;">
         <button type="button" class="btn btn-outline" onclick="openCSVModalForAssessment(${index})">📂 Upload CSV Marks</button>
-        <button type="button" class="btn btn-outline" onclick="toggleStudentTable(${index})">👁️ View / Edit Marks</button>
+        <button type="button" class="btn btn-outline" onclick="toggleStudentTable(${index})">👁️ View Marks</button>
       </div>
     </div>
 
     <div class="student-table-container" id="student-table-wrap-${index}" style="display:none; overflow-x:auto; margin-top:12px; max-height:250px;">
-      <!-- student table renders here -->
     </div>
   `;
 
@@ -3526,45 +3529,50 @@ function renderStudentMarksTable(idx) {
   const a = assessmentListState[idx];
   const cos = getEnteredCOList();
 
-  if (!a.studentMarks || a.studentMarks.length === 0) {
-    wrap.innerHTML = '<p class="hint" style="padding:10px;">No student marks added yet. Click Upload CSV Marks or load sample data.</p>';
+  if (a.studentMarks && a.studentMarks.length > 0) {
+    let html = `
+      <table class="table-editor" style="font-size:12px; width:100%;">
+        <thead>
+          <tr>
+            <th>Roll No / ID</th>
+            <th>Student Name</th>
+            <th>Total</th>
+            ${cos.map(c => `<th>${c.id}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    a.studentMarks.slice(0, 100).forEach(s => {
+      html += `
+        <tr>
+          <td>${escapeAttr(s.studentId || '')}</td>
+          <td>${escapeAttr(s.studentName || '')}</td>
+          <td>${s.obtainedMarks ?? s.totalMarks ?? '-'}</td>
+          ${cos.map(c => `<td>${s[c.id] ?? s.coMarks?.[c.id] ?? '-'}</td>`).join('')}
+        </tr>
+      `;
+    });
+
+    if (a.studentMarks.length > 100) {
+      html += `<tr><td colspan="${3 + cos.length}" style="text-align:center; color:#666;">Showing first 100 of ${a.studentMarks.length} students...</td></tr>`;
+    }
+
+    html += `</tbody></table>`;
+    wrap.innerHTML = html;
     return;
   }
 
-  let html = `
-    <table class="table-editor" style="font-size:12px; width:100%;">
-      <thead>
-        <tr>
-          <th>Roll No / ID</th>
-          <th>Student Name</th>
-          <th>Total</th>
-          ${cos.map(c => `<th>${c.id}</th>`).join('')}
-        </tr>
-      </thead>
-      <tbody>
-  `;
-
-  a.studentMarks.slice(0, 100).forEach(s => {
-    html += `
-      <tr>
-        <td>${escapeAttr(s.studentId || '')}</td>
-        <td>${escapeAttr(s.studentName || '')}</td>
-        <td>${s.obtainedMarks ?? s.totalMarks ?? '-'}</td>
-        ${cos.map(c => `<td>${s[c.id] ?? s.coMarks?.[c.id] ?? '-'}</td>`).join('')}
-      </tr>
-    `;
-  });
-
-  if (a.studentMarks.length > 100) {
-    html += `<tr><td colspan="${3 + cos.length}" style="text-align:center; color:#666;">Showing first 100 of ${a.studentMarks.length} students...</td></tr>`;
+  if (a.csvContent) {
+    wrap.innerHTML = `<pre style="font-size:11px; background:#fff; padding:10px; border:1px solid #e2e8f0; border-radius:4px; max-height:180px; overflow-y:auto;">${escapeAttr(a.csvContent.slice(0, 1000))}</pre><p class="hint">Raw CSV uploaded. Complete parsing and attainment calculations will be processed inside n8n.</p>`;
+    return;
   }
 
-  html += `</tbody></table>`;
-  wrap.innerHTML = html;
+  wrap.innerHTML = '<p class="hint" style="padding:10px;">No student marks added yet. Click Upload CSV Marks or load sample data.</p>';
 }
 
 // ============================================================
-// CSV Upload Handler
+// CSV Upload Handler (Client-side raw preview, processing in n8n)
 // ============================================================
 function openCSVModalForAssessment(idx) {
   currentCSVIndex = idx;
@@ -3574,7 +3582,7 @@ function openCSVModalForAssessment(idx) {
   body.innerHTML = `
     <div style="margin-bottom:16px;">
       <p style="font-size:13px; color:var(--text-secondary); margin-bottom:8px;">
-        Select a CSV file containing student marks. The system will detect student ID, name, total marks, and CO columns.
+        Select a CSV file containing student marks. The raw CSV will be uploaded and processed strictly inside the n8n backend workflow.
       </p>
       <input type="file" id="csvFileInput" accept=".csv" onchange="onCSVFileSelected(event)">
     </div>
@@ -3589,6 +3597,22 @@ function closeCSVModal() {
   if (modal) modal.style.display = 'none';
   currentAssessmentCSV = null;
   currentCSVIndex = -1;
+  currentCSVRawText = '';
+}
+
+function parseCSVForPreview(text) {
+  if (!text || typeof text !== 'string') return { headers: [], rows: [] };
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (lines.length === 0) return { headers: [], rows: [] };
+  const headers = lines[0].split(',').map(h => h.trim().replace(/^["']|["']$/g, ''));
+  const rows = [];
+  for (let i = 1; i < lines.length; i++) {
+    const parts = lines[i].split(',').map(p => p.trim().replace(/^["']|["']$/g, ''));
+    const row = {};
+    headers.forEach((h, idx) => { row[h] = parts[idx] !== undefined ? parts[idx] : ''; });
+    rows.push(row);
+  }
+  return { headers, rows };
 }
 
 function onCSVFileSelected(event) {
@@ -3598,12 +3622,8 @@ function onCSVFileSelected(event) {
   const reader = new FileReader();
   reader.onload = function(e) {
     const text = e.target.result;
-    const parsed = window.AcademicValidation.parseCSV(text);
-    
-    if (parsed.errors && parsed.errors.length > 0) {
-      showNotification('CSV parsing issues: ' + parsed.errors.join('; '), 'warning');
-    }
-
+    currentCSVRawText = text;
+    const parsed = parseCSVForPreview(text);
     currentAssessmentCSV = parsed;
     renderCSVMappingUI(parsed);
   };
@@ -3615,7 +3635,7 @@ function renderCSVMappingUI(parsed) {
   preview.style.display = 'block';
 
   let html = `
-    <h4 style="font-size:14px; margin-bottom:8px;">Detected Columns & Preview (${parsed.rows.length} rows)</h4>
+    <h4 style="font-size:14px; margin-bottom:8px;">Detected CSV Format & Preview (${parsed.rows.length} rows)</h4>
     <table class="csv-preview-table" style="width:100%; border-collapse:collapse;">
       <thead>
         <tr>
@@ -3628,6 +3648,7 @@ function renderCSVMappingUI(parsed) {
         `).join('')}
       </tbody>
     </table>
+    <p class="hint" style="margin-top:8px;">Full validation, normalization, and attainment math will be executed inside n8n.</p>
   `;
 
   preview.innerHTML = html;
@@ -3642,7 +3663,9 @@ function applyCSVMapping() {
   const parsed = currentAssessmentCSV;
   const a = assessmentListState[currentCSVIndex];
   
-  // Convert rows into student marks structure
+  // Attach raw CSV content and client-preview student marks
+  a.csvContent = currentCSVRawText;
+  
   const studentMarks = parsed.rows.map(row => {
     const sId = row['studentId'] || row['Roll No'] || row['RollNo'] || row['ID'] || row[parsed.headers[0]] || '';
     const sName = row['studentName'] || row['Name'] || row['Student Name'] || (parsed.headers[1] ? row[parsed.headers[1]] : '');
@@ -3665,11 +3688,10 @@ function applyCSVMapping() {
 
   a.studentMarks = studentMarks;
   
-  // Update badge and table
   const badge = document.getElementById(`student-count-${currentCSVIndex}`);
   if (badge) badge.textContent = `${studentMarks.length} students`;
 
-  showNotification(`Imported ${studentMarks.length} student records successfully`, 'success');
+  showNotification(`Attached ${studentMarks.length} records for n8n processing`, 'success');
   closeCSVModal();
   updateProgress();
 }
@@ -3795,16 +3817,13 @@ function collectFormData() {
     dateOfReport: document.getElementById('dateOfReport')?.value || ''
   };
 
-  // Course Objectives
   const courseObjectives = [];
   document.querySelectorAll('.objective-input').forEach(el => {
     if (el.value.trim()) courseObjectives.push(el.value.trim());
   });
 
-  // COs
   const courseOutcomes = getEnteredCOList();
 
-  // Units
   const units = [];
   document.querySelectorAll('.unit-item').forEach(el => {
     units.push({
@@ -3816,7 +3835,6 @@ function collectFormData() {
     });
   });
 
-  // Books
   const textbooks = [];
   document.querySelectorAll('#textbookList .list-item-row').forEach(el => {
     textbooks.push({
@@ -3845,7 +3863,6 @@ function collectFormData() {
     });
   });
 
-  // ABC Analysis
   const abcAnalysis = [];
   document.querySelectorAll('#abcTableBody tr').forEach(tr => {
     abcAnalysis.push({
@@ -3858,7 +3875,6 @@ function collectFormData() {
     });
   });
 
-  // Bloom's
   const bloomsTaxonomy = [];
   document.querySelectorAll('#bloomsTableBody tr').forEach(tr => {
     bloomsTaxonomy.push({
@@ -3869,7 +3885,6 @@ function collectFormData() {
     });
   });
 
-  // Teaching Activities
   const teachingActivities = {
     methodology: document.getElementById('methodology')?.value.trim() || '',
     smartClassroom: getTextsFromList('smartClassroomList'),
@@ -3880,7 +3895,6 @@ function collectFormData() {
     revisionActivities: getTextsFromList('revisionActivityList')
   };
 
-  // Mapping
   const mapping = [];
   courseOutcomes.forEach(co => {
     const row = { coId: co.id };
@@ -3894,7 +3908,6 @@ function collectFormData() {
     mapping.push(row);
   });
 
-  // Assessments
   const assessments = assessmentListState.map((a, idx) => {
     const card = document.getElementById(`assessment-card-${idx}`);
     const name = card?.querySelector('.a-name')?.value.trim() || a.name;
@@ -3916,11 +3929,11 @@ function collectFormData() {
       maxMarks: max,
       weight,
       coMaxMarks,
-      studentMarks: a.studentMarks || []
+      studentMarks: a.studentMarks || [],
+      csvContent: a.csvContent || ''
     };
   });
 
-  // Attainment Config
   const attainmentConfig = {
     directWeightage: Number(document.getElementById('directWeightage')?.value || 80),
     indirectWeightage: Number(document.getElementById('indirectWeightage')?.value || 20),
@@ -3931,7 +3944,6 @@ function collectFormData() {
     level3Threshold: Number(document.getElementById('level3Threshold')?.value || 70)
   };
 
-  // Indirect Attainment
   const indirectAttainment = {};
   document.querySelectorAll('.indirect-co-input').forEach(el => {
     const co = el.dataset.co;
@@ -3939,7 +3951,6 @@ function collectFormData() {
     if (val !== null) indirectAttainment[co] = val;
   });
 
-  // Gap Actions
   const gapActions = [];
   document.querySelectorAll('.gap-item').forEach(el => {
     gapActions.push({
@@ -3951,7 +3962,6 @@ function collectFormData() {
     });
   });
 
-  // Projects
   const projects = [];
   document.querySelectorAll('.project-item').forEach(el => {
     projects.push({
@@ -3962,7 +3972,6 @@ function collectFormData() {
     });
   });
 
-  // Final Comments
   const finalComments = {
     facultyObservations: document.getElementById('facultyObservations')?.value.trim() || '',
     cqiComments: document.getElementById('cqiComments')?.value.trim() || '',
@@ -4012,7 +4021,6 @@ function loadReferenceSample() {
 function loadDataIntoForm(data) {
   if (!data) return;
 
-  // Basic Info
   const c = data.courseInfo || {};
   setVal('institutionName', c.institutionName);
   setVal('department', c.department);
@@ -4029,49 +4037,40 @@ function loadDataIntoForm(data) {
   setVal('totalStudents', c.totalStudents);
   setVal('dateOfReport', c.dateOfReport);
 
-  // Objectives
   const objList = document.getElementById('objectivesList');
   objList.innerHTML = '';
   const objectives = data.courseObjectives || data.syllabus?.courseObjectives || [];
   objectives.forEach(o => addObjective(o));
 
-  // COs
   const coList = document.getElementById('coList');
   coList.innerHTML = '';
   (data.courseOutcomes || []).forEach(co => addCO(co));
 
-  // Units
   const unitList = document.getElementById('unitList');
   unitList.innerHTML = '';
   const units = data.syllabus?.units || (Array.isArray(data.syllabus) ? data.syllabus : []);
   units.forEach(u => addUnit(u));
 
-  // Textbooks
   const tbList = document.getElementById('textbookList');
   tbList.innerHTML = '';
   (data.textbooks || data.syllabus?.textbooks || []).forEach(tb => addTextbook(tb));
 
-  // Reference Books
   const rbList = document.getElementById('referenceBookList');
   rbList.innerHTML = '';
   (data.referenceBooks || data.syllabus?.referenceBooks || []).forEach(rb => addReferenceBook(rb));
 
-  // Online Resources
   const orList = document.getElementById('onlineResourceList');
   orList.innerHTML = '';
   (data.onlineResources || data.syllabus?.onlineResources || []).forEach(res => addOnlineResource(res));
 
-  // ABC Analysis
   const abcBody = document.getElementById('abcTableBody');
   abcBody.innerHTML = '';
   (data.abcAnalysis || []).forEach(row => addAbcRow(row));
 
-  // Bloom's
   const bloomsBody = document.getElementById('bloomsTableBody');
   bloomsBody.innerHTML = '';
   (data.bloomsTaxonomy || []).forEach(row => addBloomsRow(row));
 
-  // Teaching Activities
   const ta = data.teachingActivities || {};
   setVal('methodology', ta.methodology);
   populateSimpleList('smartClassroomList', ta.smartClassroom, 'Smart Classroom Activity');
@@ -4081,7 +4080,6 @@ function loadDataIntoForm(data) {
   populateSimpleList('assignmentActivityList', ta.assignments || ta.assignmentActivities, 'Assignment');
   populateSimpleList('revisionActivityList', ta.revisionActivities, 'Revision Activity');
 
-  // Mapping
   savedMappingData = {};
   if (Array.isArray(data.mapping)) {
     data.mapping.forEach(row => {
@@ -4094,13 +4092,11 @@ function loadDataIntoForm(data) {
   }
   renderMappingTable();
 
-  // Assessments
   assessmentListState = [];
   const aContainer = document.getElementById('assessmentList');
   aContainer.innerHTML = '';
   (data.assessments || []).forEach(a => addAssessment(a));
 
-  // Attainment Config
   const cfg = data.attainmentConfig || {};
   setVal('directWeightage', cfg.directWeightage ?? 80);
   setVal('indirectWeightage', cfg.indirectWeightage ?? 20);
@@ -4111,7 +4107,6 @@ function loadDataIntoForm(data) {
   setVal('level3Threshold', cfg.level3Threshold ?? 70);
   syncWeightage();
 
-  // Indirect Attainment
   renderIndirectAttainment();
   if (data.indirectAttainment) {
     for (const [co, val] of Object.entries(data.indirectAttainment)) {
@@ -4120,17 +4115,14 @@ function loadDataIntoForm(data) {
     }
   }
 
-  // Gap Actions
   const gapList = document.getElementById('gapActionList');
   gapList.innerHTML = '';
   (data.gapActions || []).forEach(g => addGapAction(g));
 
-  // Projects
   const projList = document.getElementById('projectList');
   projList.innerHTML = '';
   (data.projects || []).forEach(p => addProject(p));
 
-  // Final Comments
   const fc = data.finalComments || {};
   setVal('facultyObservations', fc.facultyObservations);
   setVal('cqiComments', fc.cqiComments);
@@ -4179,23 +4171,24 @@ function loadDraft() {
 }
 
 // ============================================================
-// Report Generation & n8n / Client Fallback
+// STRICT n8n REPORT GENERATION PIPELINE
+// (No browser fallback. All processing happens inside n8n.)
 // ============================================================
-let pendingReportPayload = null;
-
 function generateReport() {
   const formData = collectFormData();
-  const val = window.AcademicValidation.validateDossierInput(formData);
 
-  if (val.errors && val.errors.length > 0) {
-    showValidationModal('Validation Issues Found', val.errors, val.warnings, true);
-    pendingReportPayload = formData;
-    return;
+  // Basic client check to assist teacher before dispatching
+  const missing = [];
+  if (!formData.courseInfo.courseName) missing.push('Course Name is required.');
+  if (!formData.courseInfo.courseCode) missing.push('Course Code is required.');
+  if (!formData.courseInfo.branch) missing.push('Branch is required.');
+  if (!formData.courseInfo.semester) missing.push('Semester is required.');
+  if (!formData.courseOutcomes || formData.courseOutcomes.length === 0) {
+    missing.push('At least one Course Outcome (CO) is required in Section B.');
   }
 
-  if (val.warnings && val.warnings.length > 0) {
-    showValidationModal('Review Warnings', [], val.warnings, true);
-    pendingReportPayload = formData;
+  if (missing.length > 0) {
+    showValidationModal('Required Information Missing', missing, [], false);
     return;
   }
 
@@ -4203,53 +4196,78 @@ function generateReport() {
 }
 
 function proceedWithReport(payload = null) {
-  const formData = payload || pendingReportPayload || collectFormData();
+  const formData = payload || collectFormData();
   closeModal();
 
-  showNotification('Processing and generating Academic Dossier...', 'info');
+  const genBtns = document.querySelectorAll('.btn-generate, #generateBtn');
+  genBtns.forEach(btn => {
+    btn.disabled = true;
+    btn.dataset.origHtml = btn.innerHTML;
+    btn.innerHTML = '⏳ Processing in n8n...';
+  });
 
-  // Attempt to call n8n webhook first
+  showNotification('Sending payload to n8n Webhook (/n8n/webhook/academic-dossier)...', 'info');
+
   fetch('/n8n/webhook/academic-dossier', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(formData)
   })
-  .then(res => {
-    if (res.ok) return res.text();
-    throw new Error('n8n returned ' + res.status);
-  })
-  .then(html => {
-    if (html && html.includes('<!DOCTYPE html>')) {
-      openReportWindow(html);
-      showNotification('Dossier generated via n8n automation!', 'success');
+  .then(async res => {
+    if (res.ok) {
+      const html = await res.text();
+      if (html && html.includes('<!DOCTYPE html>')) {
+        openReportWindow(html);
+        showNotification('Academic Course Dossier generated successfully by n8n!', 'success');
+        return;
+      }
+      throw new Error('n8n responded successfully but did not return valid HTML content.');
+    }
+
+    // Handle 400 Bad Request (Validation failure from n8n)
+    if (res.status === 400) {
+      try {
+        const errJson = await res.json();
+        const errors = errJson.details || [errJson.error || 'Validation error reported by n8n.'];
+        const warnings = errJson.warnings || [];
+        showValidationModal('n8n Rejected Payload (Validation Failed)', errors, warnings, false);
+      } catch (_) {
+        const rawErr = await res.text();
+        showValidationModal('n8n Validation Error', [rawErr || 'Invalid academic payload'], [], false);
+      }
+      showNotification('n8n rejected the submission due to validation errors.', 'error');
       return;
     }
-    // If n8n returned JSON or not HTML, fall back
-    generateClientSide(formData);
+
+    throw new Error(`n8n Webhook returned HTTP ${res.status}: ${res.statusText}`);
   })
   .catch(err => {
-    console.info('n8n service unavailable, executing client-side generation engine...', err);
-    generateClientSide(formData);
+    console.error('n8n Execution Failed:', err);
+    showValidationModal(
+      'n8n Backend Service Unavailable',
+      [
+        'Could not communicate with the n8n automation engine.',
+        `Error: ${err.message}`,
+        'STRICT n8n ARCHITECTURE ACTIVE: Browser-side calculation fallback is completely removed.',
+        'Please ensure the n8n Docker container is running ("docker compose up -d") and the workflow is imported and active at http://localhost:5678.'
+      ],
+      [],
+      false
+    );
+    showNotification('Report generation failed: n8n service is unavailable.', 'error');
+  })
+  .finally(() => {
+    genBtns.forEach(btn => {
+      btn.disabled = false;
+      if (btn.dataset.origHtml) btn.innerHTML = btn.dataset.origHtml;
+    });
   });
-}
-
-function generateClientSide(formData) {
-  try {
-    const normalized = window.AcademicNormalizer.normalizeDossierInput(formData);
-    const results = window.AcademicCalc.runAllCalculations(normalized);
-    const html = window.AcademicReport.generateReport(normalized, results);
-    openReportWindow(html);
-    showNotification('Academic Course Dossier ready for print / PDF!', 'success');
-  } catch (e) {
-    console.error('Error generating report:', e);
-    showNotification('Error generating report: ' + e.message, 'error');
-  }
 }
 
 function openReportWindow(html) {
   const win = window.open('', '_blank');
   if (!win) {
-    showNotification('Popup was blocked. Please allow popups to view report.', 'error');
+    showNotification('Popup was blocked by your browser. Please allow popups for localhost:8080 to view the report.', 'error');
     return;
   }
   win.document.open();
@@ -4270,7 +4288,7 @@ function showValidationModal(title, errors = [], warnings = [], allowProceed = f
 
   let html = '';
   if (errors.length > 0) {
-    html += '<h4 style="color:var(--danger); margin-bottom:8px;">Required Corrections:</h4><ul class="error-list">';
+    html += '<h4 style="color:var(--danger); margin-bottom:8px;">Validation / Backend Errors:</h4><ul class="error-list">';
     errors.forEach(err => { html += `<li>${escapeAttr(err)}</li>`; });
     html += '</ul>';
   }
@@ -4282,7 +4300,7 @@ function showValidationModal(title, errors = [], warnings = [], allowProceed = f
   }
 
   body.innerHTML = html;
-  proceedBtn.style.display = allowProceed ? 'block' : 'none';
+  if (proceedBtn) proceedBtn.style.display = allowProceed ? 'block' : 'none';
   modal.style.display = 'flex';
 }
 
@@ -4304,7 +4322,7 @@ function showNotification(msg, type = 'info') {
     toast.style.opacity = '0';
     toast.style.transform = 'translateX(100%)';
     setTimeout(() => toast.remove(), 300);
-  }, 4000);
+  }, 4500);
 }
 
 function setVal(id, val) {

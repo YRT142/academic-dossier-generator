@@ -243,6 +243,56 @@ function calcPOGaps(poAttainments, targetPercent, config) {
   return gaps;
 }
 
+/**
+ * Rule-based remedial action recommendation generator for identified attainment gaps.
+ * Matches standard NBA continuous quality improvement (CQI) requirements.
+ *
+ * @param {Object[]} coGaps
+ * @param {Object[]} poGaps
+ * @param {Object[]} existingActions
+ * @returns {Object[]}
+ */
+function generateRemedialRecommendations(coGaps, poGaps, existingActions = []) {
+  const actions = Array.isArray(existingActions) ? [...existingActions] : [];
+  const existingGapTexts = new Set(actions.map(a => (a.gap || '').toLowerCase()));
+
+  for (const gapItem of (coGaps || [])) {
+    if (gapItem.gap !== null && gapItem.gap > 0) {
+      const coId = gapItem.coId;
+      const gapVal = gapItem.gap;
+      const alreadyCovered = Array.from(existingGapTexts).some(t => t.includes(coId.toLowerCase()));
+      if (!alreadyCovered) {
+        let reasonDesc = '';
+        let actionDesc = '';
+        let timelineDesc = 'Next Academic Session (Pre-Examination)';
+        let respDesc = 'Course Faculty & Department Lab Instructor';
+
+        if (gapVal >= 15) {
+          reasonDesc = `Substantial comprehension shortfall in ${coId} topics during examination.`;
+          actionDesc = `Organize 4 hours of dedicated remedial tutorial sessions and practical worksheets with 1-on-1 doubt clearing for ${coId}.`;
+        } else if (gapVal >= 5) {
+          reasonDesc = `Moderate performance deficit in descriptive/numerical applications of ${coId}.`;
+          actionDesc = `Schedule 2 extra problem-solving tutorial classes and distribute solved question banks for ${coId}.`;
+        } else {
+          reasonDesc = `Minor marginal attainment gap in ${coId}.`;
+          actionDesc = `Conduct targeted pre-examination revision and review previous year university question papers for ${coId}.`;
+        }
+
+        actions.push({
+          gap: `${coId} attainment shortfall of ${gapVal}% against target of ${gapItem.target}%`,
+          reason: reasonDesc,
+          action: actionDesc,
+          timeline: timelineDesc,
+          responsibility: respDesc,
+          isAutoRecommended: true,
+        });
+      }
+    }
+  }
+
+  return actions;
+}
+
 // ---------------------------------------------------------------------------
 // 7. Full calculation pipeline
 // ---------------------------------------------------------------------------
@@ -323,6 +373,9 @@ function runAllCalculations(data) {
   // ---- Step 6: PO/PSO Gaps ----
   const poGaps = calcPOGaps(poAttainment, attainmentConfig?.targetAttainment || 70, attainmentConfig);
 
+  // ---- Step 7: Rule-Based Remedial Recommendations ----
+  const recommendedActions = generateRemedialRecommendations(coGaps, poGaps, data.gapActions || []);
+
   // ---- Summary ----
   const coveredCOs = coGaps.filter(g => g.attained !== null).length;
   const metCOs = coGaps.filter(g => g.met === true).length;
@@ -334,6 +387,7 @@ function runAllCalculations(data) {
     coGaps,
     poAttainment,
     poGaps,
+    recommendedActions,
     summary: {
       totalCOs: courseOutcomes?.length || 0,
       coveredCOs,
@@ -366,6 +420,7 @@ if (typeof module !== 'undefined' && module.exports) {
     calcPOAttainment,
     calcCOGaps,
     calcPOGaps,
+    generateRemedialRecommendations,
     runAllCalculations,
     round2,
   };
