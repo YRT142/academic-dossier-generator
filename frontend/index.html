@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Course Dossier Generator</title>
+  <meta name="description" content="Automated Academic Course Dossier Generator for Engineering Colleges — CO/PO/PSO attainment calculator and report generator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- =========================================================
+     TOP NAV BAR
+========================================================== -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <span class="brand-icon">🎓</span>
+    <span class="brand-text">Academic Dossier Generator</span>
+  </div>
+  <div class="topnav-actions">
+    <button class="btn btn-outline" id="loadSampleBtn" onclick="loadReferenceSample()" title="Populates 57-page reference course file data">📋 Load Sample Data</button>
+    <button class="btn btn-outline" id="saveDraftBtn" onclick="saveDraft()">💾 Save Draft</button>
+    <button class="btn btn-outline" id="loadDraftBtn" onclick="loadDraft()">📂 Load Draft</button>
+    <button class="btn btn-primary" id="generateBtn" onclick="generateReport()">⚡ Generate Report</button>
+  </div>
+</nav>
+
+<!-- =========================================================
+     SIDEBAR NAVIGATION
+========================================================== -->
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Sections</div>
+    <nav class="section-nav" id="sectionNav">
+      <a href="#secA" class="nav-item active" data-section="secA">
+        <span class="nav-icon">📋</span> Basic Info
+      </a>
+      <a href="#secB" class="nav-item" data-section="secB">
+        <span class="nav-icon">📚</span> Syllabus & COs
+      </a>
+      <a href="#secC" class="nav-item" data-section="secC">
+        <span class="nav-icon">🔤</span> ABC Analysis
+      </a>
+      <a href="#secD" class="nav-item" data-section="secD">
+        <span class="nav-icon">🧠</span> Bloom's Taxonomy
+      </a>
+      <a href="#secE" class="nav-item" data-section="secE">
+        <span class="nav-icon">🏫</span> Teaching &amp; Learning
+      </a>
+      <a href="#secF" class="nav-item" data-section="secF">
+        <span class="nav-icon">🔗</span> CO-PO-PSO Mapping
+      </a>
+      <a href="#secG" class="nav-item" data-section="secG">
+        <span class="nav-icon">📊</span> Assessments
+      </a>
+      <a href="#secH" class="nav-item" data-section="secH">
+        <span class="nav-icon">⚙️</span> Attainment Config
+      </a>
+      <a href="#secI" class="nav-item" data-section="secI">
+        <span class="nav-icon">📈</span> PO/PSO Config
+      </a>
+      <a href="#secJ" class="nav-item" data-section="secJ">
+        <span class="nav-icon">🔍</span> Gap Analysis
+      </a>
+      <a href="#secK" class="nav-item" data-section="secK">
+        <span class="nav-icon">📁</span> Projects
+      </a>
+      <a href="#secL" class="nav-item" data-section="secL">
+        <span class="nav-icon">📝</span> Final Comments
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="progress-label">Completion</div>
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-pct" id="progressPct">0%</div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN CONTENT AREA
+  ========================================================== -->
+  <main class="main-content">
+
+    <!-- SECTION A: BASIC COURSE INFORMATION -->
+    <section class="form-section" id="secA">
+      <div class="section-header-ui">
+        <span class="sec-badge">A</span>
+        <div>
+          <h2>Basic Course Information</h2>
+          <p class="sec-desc">Institution, faculty, and course identification details</p>
+        </div>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div class="form-group required">
+          <label for="institutionName">Institution Name</label>
+          <input type="text" id="institutionName" placeholder="e.g. Poornima College of Engineering" required>
+        </div>
+        <div class="form-group required">
+          <label for="department">Department</label>
+          <input type="text" id="department" placeholder="e.g. Department of Advance Computing">
+        </div>
+        <div class="form-group">
+          <label for="campus">Campus</label>
+          <input type="text" id="campus" placeholder="e.g. Main Campus, Jaipur">
+        </div>
+        <div class="form-group required">
+          <label for="academicSession">Academic Session</label>
+          <input type="text" id="academicSession" placeholder="e.g. 2025-26">
+        </div>
+        <div class="form-group required">
+          <label for="facultyName">Faculty Name</label>
+          <input type="text" id="facultyName" placeholder="e.g. Dr. Reena Sharma">
+        </div>
+        <div class="form-group">
+          <label for="facultyDesignation">Designation</label>
+          <input type="text" id="facultyDesignation" placeholder="e.g. Assistant Professor">
+        </div>
+        <div class="form-group required">
+          <label for="courseName">Course Name</label>
+          <input type="text" id="courseName" placeholder="e.g. Foundations of Data Science">
+        </div>
+        <div class="form-group required">
+          <label for="courseCode">Course Code</label>
+          <input type="text" id="courseCode" placeholder="e.g. 243AI5-11">
+        </div>
+        <div class="form-group required">
+          <label for="branch">Branch</label>
+          <input type="text" id="branch" placeholder="e.g. Computer Science and Engineering (AI)">
+        </div>
+        <div class="form-group">
+          <label for="year">Year</label>
+          <select id="year">
+            <option value="">Select Year</option>
+            <option>First Year</option>
+            <option>Second Year</option>
+            <option>Third Year</option>
+            <option>Fourth Year</option>
+          </select>
+        </div>
+        <div class="form-group required">
+          <label for="semester">Semester</label>
+          <select id="semester">
+            <option value="">Select Semester</option>
+            <option>I</option><option>II</option><option>III</option><option>IV</option>
+            <option>V</option><option>VI</option><option>VII</option><option>VIII</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="section">Section</label>
+          <input type="text" id="section" placeholder="e.g. A">
+        </div>
+        <div class="form-group">
+          <label for="totalStudents">Total Number of Students</label>
+          <input type="number" id="totalStudents" placeholder="e.g. 60" min="1" max="500">
+        </div>
+        <div class="form-group">
+          <label for="dateOfReport">Date of Report</label>
+          <input type="date" id="dateOfReport">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION B: SYLLABUS & COURSE OUTCOMES -->
+    <section class="form-section" id="secB">
+      <div class="section-header-ui">
+        <span class="sec-badge">B</span>
+        <div>
+          <h2>Syllabus, Course Objectives &amp; Outcomes</h2>
+          <p class="sec-desc">Define what students will learn and unit-wise syllabus</p>
+        </div>
+      </div>
+
+      <!-- Course Objectives -->
+      <div class="subsection">
+        <h3>Course Objectives</h3>
+        <div id="objectivesList"></div>
+        <button class="btn btn-add" onclick="addObjective()">+ Add Objective</button>
+      </div>
+
+      <!-- Course Outcomes -->
+      <div class="subsection">
+        <h3>Course Outcomes (COs)</h3>
+        <p class="hint">Each CO should describe what students will be able to do after completing the course.</p>
+        <div id="coList"></div>
+        <button class="btn btn-add" onclick="addCO()">+ Add Course Outcome</button>
+      </div>
+
+      <!-- Units -->
+      <div class="subsection">
+        <h3>Unit-wise Syllabus</h3>
+        <div id="unitList"></div>
+        <button class="btn btn-add" onclick="addUnit()">+ Add Unit</button>
+      </div>
+
+      <!-- Books and Resources -->
+      <div class="subsection">
+        <h3>Textbooks</h3>
+        <div id="textbookList"></div>
+        <button class="btn btn-add" onclick="addTextbook()">+ Add Textbook</button>
+      </div>
+      <div class="subsection">
+        <h3>Reference Books</h3>
+        <div id="referenceBookList"></div>
+        <button class="btn btn-add" onclick="addReferenceBook()">+ Add Reference Book</button>
+      </div>
+      <div class="subsection">
+        <h3>Online Resources</h3>
+        <div id="onlineResourceList"></div>
+        <button class="btn btn-add" onclick="addOnlineResource()">+ Add Online Resource</button>
+      </div>
+    </section>
+
+    <!-- SECTION C: ABC ANALYSIS -->
+    <section class="form-section" id="secC">
+      <div class="section-header-ui">
+        <span class="sec-badge">C</span>
+        <div>
+          <h2>ABC Analysis of Topics</h2>
+          <p class="sec-desc">Classify topics by importance: A = High, B = Moderate, C = Low</p>
+        </div>
+      </div>
+      <div class="table-editor" id="abcTableWrapper">
+        <table id="abcTable">
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Unit</th>
+              <th>Category</th>
+              <th>Importance</th>
+              <th>Student Preparedness</th>
+              <th>Remarks</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="abcTableBody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-add" onclick="addAbcRow()">+ Add Topic Row</button>
+    </section>
+
+    <!-- SECTION D: BLOOM'S TAXONOMY -->
+    <section class="form-section" id="secD">
+      <div class="section-header-ui">
+        <span class="sec-badge">D</span>
+        <div>
+          <h2>Bloom's Taxonomy Classification</h2>
+          <p class="sec-desc">Map topics to Bloom's cognitive levels for each unit</p>
+        </div>
+      </div>
+      <div class="table-editor" id="bloomsTableWrapper">
+        <table id="bloomsTable">
+          <thead>
+            <tr>
+              <th>Unit</th>
+              <th>Topic</th>
+              <th>Bloom's Level</th>
+              <th>CO Mapping</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bloomsTableBody"></tbody>
+        </table>
+      </div>
+      <button class="btn btn-add" onclick="addBloomsRow()">+ Add Row</button>
+    </section>
+
+    <!-- SECTION E: TEACHING AND LEARNING -->
+    <section class="form-section" id="secE">
+      <div class="section-header-ui">
+        <span class="sec-badge">E</span>
+        <div>
+          <h2>Teaching and Learning Deployment</h2>
+          <p class="sec-desc">Document the teaching methods and learning activities used</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="methodology">Teaching Methodology</label>
+        <textarea id="methodology" rows="3" placeholder="e.g. Lecture, demonstration, problem-based learning..."></textarea>
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div class="form-group">
+          <label>Smart Classroom Activities</label>
+          <div id="smartClassroomList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('smartClassroomList', 'Smart Classroom Activity')">+ Add</button>
+        </div>
+        <div class="form-group">
+          <label>Practical Demonstrations</label>
+          <div id="practicalDemoList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('practicalDemoList', 'Practical Demo')">+ Add</button>
+        </div>
+        <div class="form-group">
+          <label>Case Studies</label>
+          <div id="caseStudyList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('caseStudyList', 'Case Study')">+ Add</button>
+        </div>
+        <div class="form-group">
+          <label>Expert / Guest Lectures</label>
+          <div id="expertLectureList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('expertLectureList', 'Expert Lecture')">+ Add</button>
+        </div>
+        <div class="form-group">
+          <label>Assignments</label>
+          <div id="assignmentActivityList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('assignmentActivityList', 'Assignment')">+ Add</button>
+        </div>
+        <div class="form-group">
+          <label>Revision Activities</label>
+          <div id="revisionActivityList"></div>
+          <button class="btn btn-add-sm" onclick="addListItem('revisionActivityList', 'Revision Activity')">+ Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: CO-PO-PSO MAPPING -->
+    <section class="form-section" id="secF">
+      <div class="section-header-ui">
+        <span class="sec-badge">F</span>
+        <div>
+          <h2>CO-PO-PSO Mapping Matrix</h2>
+          <p class="sec-desc">Map each Course Outcome to Programme Outcomes (1=Low, 2=Moderate, 3=Strong)</p>
+        </div>
+      </div>
+
+      <div class="mapping-info">
+        <strong>Instructions:</strong> Leave blank if no mapping exists. Enter 1 (Low), 2 (Moderate), or 3 (Strong).
+        COs are auto-populated from Section B. Add POs/PSOs of your programme below.
+      </div>
+
+      <div class="table-scroll-x" id="mappingTableWrapper">
+        <!-- Dynamically generated -->
+      </div>
+
+      <div class="subsection">
+        <h3>Mapping Justifications</h3>
+        <div id="mappingJustifications"></div>
+      </div>
+    </section>
+
+    <!-- SECTION G: ASSESSMENTS -->
+    <section class="form-section" id="secG">
+      <div class="section-header-ui">
+        <span class="sec-badge">G</span>
+        <div>
+          <h2>Student Assessments</h2>
+          <p class="sec-desc">Enter marks for each assessment. Supports manual entry or CSV upload.</p>
+        </div>
+      </div>
+
+      <div id="assessmentList"></div>
+      <button class="btn btn-add" onclick="addAssessment()">+ Add Assessment</button>
+    </section>
+
+    <!-- SECTION H: ATTAINMENT CONFIG -->
+    <section class="form-section" id="secH">
+      <div class="section-header-ui">
+        <span class="sec-badge">H</span>
+        <div>
+          <h2>CO Attainment Methodology Configuration</h2>
+          <p class="sec-desc">Configure how CO attainment will be calculated for your institution</p>
+        </div>
+      </div>
+
+      <div class="info-box">
+        ⚠️ These values are institution-specific. Set them according to your college's approved attainment methodology.
+        If you are unsure, consult your IQAC/NBA coordinator before entering values.
+      </div>
+
+      <div class="form-grid form-grid-2">
+        <div class="form-group required">
+          <label for="directWeightage">Direct Assessment Weightage (%)</label>
+          <input type="number" id="directWeightage" value="80" min="0" max="100" onchange="syncWeightage()">
+          <small>Example: Internal exams, assignments, class tests</small>
+        </div>
+        <div class="form-group required">
+          <label for="indirectWeightage">Indirect Assessment Weightage (%)</label>
+          <input type="number" id="indirectWeightage" value="20" min="0" max="100" readonly>
+          <small>Auto-computed as 100 − Direct Weightage</small>
+        </div>
+        <div class="form-group required">
+          <label for="targetAttainment">Target Attainment (%)</label>
+          <input type="number" id="targetAttainment" value="70" min="1" max="100">
+          <small>Minimum % of students expected to meet the threshold</small>
+        </div>
+        <div class="form-group required">
+          <label for="passingThreshold">Passing Threshold (%)</label>
+          <input type="number" id="passingThreshold" value="60" min="1" max="100">
+          <small>Minimum % of CO-wise marks to be counted as "attained"</small>
+        </div>
+        <div class="form-group required">
+          <label for="level1Threshold">Level 1 Threshold (%)</label>
+          <input type="number" id="level1Threshold" value="40" min="0" max="100">
+        </div>
+        <div class="form-group required">
+          <label for="level2Threshold">Level 2 Threshold (%)</label>
+          <input type="number" id="level2Threshold" value="60" min="0" max="100">
+        </div>
+        <div class="form-group required">
+          <label for="level3Threshold">Level 3 Threshold (%)</label>
+          <input type="number" id="level3Threshold" value="70" min="0" max="100">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: PO/PSO (Indirect Attainment Entry) -->
+    <section class="form-section" id="secI">
+      <div class="section-header-ui">
+        <span class="sec-badge">I</span>
+        <div>
+          <h2>Indirect Attainment Data (Optional)</h2>
+          <p class="sec-desc">Enter indirect assessment CO attainment percentages (e.g. from surveys or exit exams)</p>
+        </div>
+      </div>
+      <div class="info-box">
+        Indirect attainment is optional. If not entered, the system will use direct attainment only.
+      </div>
+      <div id="indirectAttainmentInputs"></div>
+    </section>
+
+    <!-- SECTION J: GAP ANALYSIS -->
+    <section class="form-section" id="secJ">
+      <div class="section-header-ui">
+        <span class="sec-badge">J</span>
+        <div>
+          <h2>Gap Identification and Remedial Actions</h2>
+          <p class="sec-desc">Document identified weaknesses and corrective actions taken</p>
+        </div>
+      </div>
+      <div id="gapActionList"></div>
+      <button class="btn btn-add" onclick="addGapAction()">+ Add Gap/Action</button>
+    </section>
+
+    <!-- SECTION K: PROJECTS -->
+    <section class="form-section" id="secK">
+      <div class="section-header-ui">
+        <span class="sec-badge">K</span>
+        <div>
+          <h2>Project and Assignment Details</h2>
+          <p class="sec-desc">Record project groups, CO mappings, and assessment marks</p>
+        </div>
+      </div>
+      <div id="projectList"></div>
+      <button class="btn btn-add" onclick="addProject()">+ Add Project</button>
+    </section>
+
+    <!-- SECTION L: FINAL COMMENTS -->
+    <section class="form-section" id="secL">
+      <div class="section-header-ui">
+        <span class="sec-badge">L</span>
+        <div>
+          <h2>Final Course Analysis &amp; CQI Comments</h2>
+          <p class="sec-desc">Faculty observations, CQI comments, and suggestions for the next session</p>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="facultyObservations">Faculty Observations</label>
+        <textarea id="facultyObservations" rows="4" placeholder="Overall observations about student performance and course delivery..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="cqiComments">Continuous Quality Improvement (CQI) Comments</label>
+        <textarea id="cqiComments" rows="4" placeholder="What improvements will you make next time? How will teaching/assessment methods change?"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="remedialActivities">Remedial Activities Undertaken</label>
+        <textarea id="remedialActivities" rows="3" placeholder="e.g. Additional coding sessions, doubt-clearing classes, revision tests..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="suggestionsForNext">Suggestions for Next Academic Session</label>
+        <textarea id="suggestionsForNext" rows="3" placeholder="Recommended changes for next semester..."></textarea>
+      </div>
+
+      <!-- Final Generate Button -->
+      <div class="generate-section">
+        <button class="btn btn-generate" onclick="generateReport()">
+          ⚡ Generate Academic Dossier Report
+        </button>
+        <p class="generate-note">
+          The report will open in a new tab. Use your browser's <strong>Print → Save as PDF</strong> to download it.
+        </p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- =========================================================
+     NOTIFICATIONS
+========================================================== -->
+<div class="notification-container" id="notificationContainer"></div>
+
+<!-- =========================================================
+     VALIDATION MODAL
+========================================================== -->
+<div class="modal-overlay" id="validationModal" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Validation Results</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" id="modalProceedBtn" style="display:none" onclick="proceedWithReport()">Generate Anyway</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     CSV UPLOAD MODAL
+========================================================== -->
+<div class="modal-overlay" id="csvModal" style="display:none">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>CSV Column Mapping</h3>
+      <button class="modal-close" onclick="closeCSVModal()">✕</button>
+    </div>
+    <div class="modal-body" id="csvModalBody"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeCSVModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="applyCSVMapping()">Apply Mapping</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/validation.js"></script>
+<script src="js/data-normalizer.js"></script>
+<script src="js/calculations.js"></script>
+<script src="js/report-generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Course Dossier — Foundations of Data Science | 2025-2026</title>
+  <meta name="description" content="Academic Course Dossier for Foundations of Data Science by Ms. Reena Sharma">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #1a1a1a;
+      background: #f5f5f5;
+    }
+
+    .report-wrapper {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: white;
+    }
+
+    /* ---- Cover Page ---- */
+    .cover-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+      border: 3px solid #1e3a5f;
+      margin: 20px;
+    }
+    .institution-logo-placeholder { font-size: 60px; margin-bottom: 16px; }
+    .institution-name { font-size: 22pt; font-weight: 700; color: #1e3a5f; margin-bottom: 6px; }
+    .department { font-size: 14pt; color: #2c5282; margin-bottom: 4px; }
+    .campus { font-size: 11pt; color: #666; margin-bottom: 20px; }
+    .course-box { border: 2px solid #1e3a5f; padding: 24px; margin: 20px 0; width: 100%; max-width: 500px; }
+    .course-box-title { font-size: 16pt; font-weight: 700; color: #1e3a5f; margin-bottom: 16px; letter-spacing: 1px; }
+    .cover-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .cover-table td { padding: 5px 8px; }
+    .cover-table td:first-child { font-weight: 600; color: #1e3a5f; width: 45%; }
+    .disclaimer { font-size: 8pt; color: #999; margin-top: 20px; font-style: italic; }
+
+    /* ---- Sections ---- */
+    .report-section { padding: 20px 24px; border-bottom: 1px solid #e2e8f0; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1e3a5f;
+      color: white;
+      padding: 10px 16px;
+      margin: -20px -24px 20px -24px;
+      border-radius: 0;
+    }
+    .section-num { font-size: 20pt; font-weight: 700; min-width: 36px; }
+    .section-title { font-size: 13pt; font-weight: 600; }
+
+    /* ---- Tables ---- */
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+    th { background: #1e3a5f; color: white; padding: 7px 10px; text-align: left; font-weight: 600; }
+    td { padding: 6px 10px; border: 1px solid #dee2e6; }
+    tr:nth-child(even) { background: #f8fafc; }
+    .total-row { background: #e9f0fb !important; font-weight: 600; }
+    .table-scroll { overflow-x: auto; }
+
+    /* Matrix table */
+    .matrix-table th, .matrix-table td { font-size: 9pt; padding: 4px 6px; text-align: center; }
+    .matrix-table td:first-child { text-align: left; font-weight: 600; }
+    .co-label { background: #f0f4f8; }
+
+    /* Attainment rows */
+    .row-success { background: #d4edda !important; }
+    .row-danger { background: #f8d7da !important; }
+
+    /* ---- Badges ---- */
+    .badge { padding: 2px 7px; border-radius: 4px; font-size: 9pt; font-weight: 600; }
+    .badge-success { background: #27ae60; color: white; }
+    .badge-danger { background: #e74c3c; color: white; }
+    .badge-secondary { background: #6c757d; color: white; }
+
+    /* ---- Bloom's ---- */
+    .blooms-badge { padding: 2px 8px; border-radius: 10px; font-size: 9pt; font-weight: 600; }
+    .blooms-remember { background: #fce4ec; color: #880e4f; }
+    .blooms-understand { background: #e8f5e9; color: #1b5e20; }
+    .blooms-apply { background: #e3f2fd; color: #0d47a1; }
+    .blooms-analyze { background: #fff3e0; color: #e65100; }
+    .blooms-evaluate { background: #f3e5f5; color: #4a148c; }
+    .blooms-create { background: #e0f2f1; color: #004d40; }
+
+    /* ---- ABC ---- */
+    .abc-legend { display: flex; gap: 16px; margin-bottom: 12px; font-size: 10pt; flex-wrap: wrap; }
+    .abc-a { color: #e74c3c; font-weight: 600; }
+    .abc-b { color: #e67e22; font-weight: 600; }
+    .abc-c { color: #27ae60; font-weight: 600; }
+    .abc-cell-a { background: #fde8e8 !important; }
+    .abc-cell-b { background: #fff3e0 !important; }
+    .abc-cell-c { background: #e8f5e9 !important; }
+
+    /* ---- Mapping Legend ---- */
+    .mapping-legend { display: flex; gap: 16px; margin-bottom: 12px; font-size: 10pt; flex-wrap: wrap; }
+    .ml-1 { color: #27ae60; font-weight: 600; }
+    .ml-2 { color: #f39c12; font-weight: 600; }
+    .ml-3 { color: #2980b9; font-weight: 600; }
+    .ml-blank { color: #999; }
+
+    /* ---- Charts ---- */
+    .chart-container { margin: 16px 0; padding: 12px; background: #f8f9fa; border: 1px solid #e2e8f0; border-radius: 6px; display: inline-block; }
+
+    /* ---- Config Info ---- */
+    .config-info { background: #e8f4fd; border-left: 4px solid #2980b9; padding: 10px 14px; margin-bottom: 16px; font-size: 9.5pt; }
+
+    /* ---- Summary Box ---- */
+    .summary-box { background: #f0f4f8; border: 2px solid #1e3a5f; padding: 16px; margin-bottom: 20px; border-radius: 6px; }
+    .summary-box table { font-size: 11pt; }
+    .summary-box td:first-child { font-weight: 600; color: #1e3a5f; width: 50%; }
+
+    /* ---- Activity Blocks ---- */
+    .activity-block { margin-bottom: 12px; }
+    .activity-block ul { margin-left: 20px; margin-top: 4px; }
+
+    /* ---- Profile Table ---- */
+    .profile-table td { width: 25%; }
+    .profile-table td:nth-child(odd) { font-weight: 600; color: #1e3a5f; background: #f0f4f8; }
+
+    /* ---- Assessment Info ---- */
+    .assessment-info td { width: 25%; }
+    .assessment-info td:nth-child(odd) { font-weight: 600; color: #1e3a5f; }
+
+    /* ---- Signature Block ---- */
+    .signature-block { display: flex; justify-content: space-around; margin-top: 40px; }
+    .sig-col { text-align: center; }
+    .sig-line { border-top: 1px solid #333; width: 150px; margin: 0 auto 8px auto; }
+
+    /* ---- TOC ---- */
+    .toc { padding: 24px; }
+    .toc h2 { font-size: 16pt; color: #1e3a5f; margin-bottom: 16px; }
+    .toc-entry { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dotted #ccc; font-size: 11pt; }
+    .toc-entry:hover { background: #f0f4f8; }
+
+    /* ---- Print Action Buttons (not printed) ---- */
+    .print-actions {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 1000;
+    }
+    .print-btn {
+      padding: 10px 20px;
+      background: #1e3a5f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11pt;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      text-align: center;
+      text-decoration: none;
+    }
+    .print-btn:hover { background: #2c5282; }
+    .print-btn.secondary { background: #4a5568; }
+
+    h3 { color: #1e3a5f; font-size: 12pt; margin: 16px 0 8px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    h4 { color: #2c5282; font-size: 11pt; margin: 12px 0 6px 0; }
+    p { margin: 8px 0; }
+    ol, ul { margin-left: 20px; }
+    li { margin-bottom: 3px; }
+
+    /* ---- PRINT STYLES ---- */
+    @media print {
+      body { background: white; font-size: 10pt; }
+      .print-actions { display: none !important; }
+      .report-section { page-break-inside: avoid; }
+      .cover-page { page-break-after: always; border: 2px solid #000; margin: 0; min-height: auto; padding: 20mm; }
+      .page-break { page-break-after: always; }
+      table { font-size: 9pt; }
+      .matrix-table th, .matrix-table td { font-size: 8pt; }
+      @page { size: A4 portrait; margin: 15mm 15mm 15mm 20mm; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Action buttons (hidden in print) -->
+<div class="print-actions" id="printActions">
+  <button class="print-btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+  <button class="print-btn secondary" onclick="history.back()">✏️ Edit Inputs</button>
+</div>
+
+<div class="report-wrapper">
+
+  <div class="cover-page">
+    <div class="institution-logo-placeholder">🎓</div>
+    <h1 class="institution-name">Poornima College of Engineering</h1>
+    <p class="department">Department of Advance Computing</p>
+    <p class="campus">Main Campus, Jaipur</p>
+    <div class="course-box">
+      <div class="course-box-title">ACADEMIC COURSE DOSSIER</div>
+      <table class="cover-table">
+        <tr><td>Course Name</td><td>Foundations of Data Science</td></tr>
+        <tr><td>Course Code</td><td>243AI5-11</td></tr>
+        <tr><td>Branch</td><td>Computer Science &amp; Engineering (AI)</td></tr>
+        <tr><td>Year / Semester</td><td>2 / 3</td></tr>
+        <tr><td>Section</td><td>D</td></tr>
+        <tr><td>Academic Session</td><td>2025-2026</td></tr>
+        <tr><td>Faculty Name</td><td>Ms. Reena Sharma</td></tr>
+        <tr><td>Designation</td><td>Assistant Professor</td></tr>
+        <tr><td>Total Students</td><td>60</td></tr>
+        <tr><td>Date of Report</td><td>2026-03-15</td></tr>
+      </table>
+    </div>
+    <p class="disclaimer">Generated by Academic Course Dossier Generator. All data entered by faculty.</p>
+  </div>
+  <div class="page-break"></div>
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <div class="toc-entry"><span>1. Syllabus and Teaching Hours</span></div>
+    <div class="toc-entry"><span>2. ABC Analysis</span></div>
+    <div class="toc-entry"><span>3. Bloom's Taxonomy Classification</span></div>
+    <div class="toc-entry"><span>4. Deployment of Teaching and Learning Resources</span></div>
+    <div class="toc-entry"><span>5. CO-PO-PSO Mapping Matrix and Justification</span></div>
+    <div class="toc-entry"><span>6. Faculty Profile and Student Demographics</span></div>
+    <div class="toc-entry"><span>7. Open Book Test (OBT)</span></div><div class="toc-entry"><span>8. Continuous Assignments</span></div><div class="toc-entry"><span>9. Mid-Term Examination I</span></div><div class="toc-entry"><span>10. Mid-Term Examination II</span></div><div class="toc-entry"><span>11. RTU End Semester Examination (ESE)</span></div>
+    <div class="toc-entry"><span>13. CO Attainment Summary and Gap Analysis</span></div>
+    <div class="toc-entry"><span>14. PO and PSO Attainment Through CO</span></div>
+    <div class="toc-entry"><span>15. Gap Identification and Bridging Activities</span></div>
+    <div class="toc-entry"><span>16. Final Course Analysis and Faculty CQI Comments</span></div>
+  </div>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">1</span>
+    <span class="section-title">Syllabus and Teaching Hours</span>
+  </div><h3>Course Objectives</h3><ol><li>Understand the fundamental concepts of Data Science, statistical distributions, and hypothesis testing.</li><li>Explore parametric and non-parametric statistical methods for data analysis.</li><li>Master data collection, management, cleaning, and storage techniques.</li><li>Build predictive models, time series analysis, and apply visualization techniques for effective data storytelling.</li></ol><h3>Course Outcomes</h3><table>
+      <thead><tr><th>CO</th><th>Description</th><th>Bloom's Level</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>Understand the Data Science process and describe the significance of data science.</td>
+        <td>—</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>Explain how data is collected, managed and stored for data science.</td>
+        <td>—</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>Build, and prepare data for use with a variety of statistical methods and models.</td>
+        <td>—</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>Analyze Data using various Visualization techniques.</td>
+        <td>—</td>
+      </tr></tbody></table><h3>Unit-wise Syllabus and Teaching Hours</h3><table>
+      <thead><tr><th>Unit</th><th>Title</th><th>Topics</th><th>Planned Hours</th><th>Actual Hours</th></tr></thead>
+      <tbody><tr>
+        <td>Unit I</td>
+        <td>Descriptive Statistics &amp; Overview of Data Science</td>
+        <td>Sampling and Sampling Distributions, Point estimation and interval estimation, Confidence intervals and hypothesis testing, Overview of Data Science</td>
+        <td>6</td>
+        <td>6</td>
+      </tr><tr>
+        <td>Unit II</td>
+        <td>Hypothesis Testing &amp; Sampling Distributions</td>
+        <td>None and alternative hypotheses, p-values and significance levels, Type I and Type II errors, Simple random &amp; Stratified sampling, Sampling Distributions of sample statistics</td>
+        <td>8</td>
+        <td>8</td>
+      </tr><tr>
+        <td>Unit III</td>
+        <td>Parametric and Non-parametric Tests</td>
+        <td>t-tests (independent &amp; paired samples), Analysis of variance (ANOVA), Chi-squared tests, Wilcoxon signed-rank &amp; Mann-Whitney U-test, Kruskal-Wallis &amp; Kolmogorov-Smirnov test</td>
+        <td>10</td>
+        <td>10</td>
+      </tr><tr>
+        <td>Unit IV</td>
+        <td>Model Evaluation &amp; Time Series Analysis</td>
+        <td>Model evaluation metrics and interpretation, Time series data and trend components, Autocorrelation and partial autocorrelation, ARIMA model formulation</td>
+        <td>8</td>
+        <td>8</td>
+      </tr><tr>
+        <td>Unit V</td>
+        <td>Data Visualization &amp; Ethics in Data Science</td>
+        <td>Storytelling through effective visualization, Statistical plot designs and dashboards, Ethical considerations in data collection, Privacy, fairness, and governance in AI</td>
+        <td>8</td>
+        <td>8</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Total</strong></td>
+      <td><strong>40</strong></td>
+      <td><strong>40</strong></td>
+    </tr></tbody></table><h3>Textbooks</h3><ol><li>[object Object]</li><li>[object Object]</li></ol><h3>Reference Books</h3><ol><li>[object Object]</li><li>[object Object]</li></ol><h3>Online Resources</h3><ol><li>[object Object]</li><li>[object Object]</li></ol></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">2</span>
+    <span class="section-title">ABC Analysis of Course Topics</span>
+  </div><div class="abc-legend">
+    <span class="abc-a">A — High Importance (Core Topics)</span>
+    <span class="abc-b">B — Moderate Importance</span>
+    <span class="abc-c">C — Low Importance / Supplementary</span>
+  </div><table>
+    <thead><tr><th>#</th><th>Topic</th><th>Unit</th><th>Category</th><th>Importance</th><th>Student Preparedness</th><th>Remarks</th></tr></thead>
+    <tbody><tr>
+      <td>1</td>
+      <td>Descriptive Statistics</td>
+      <td>Unit I</td>
+      <td class="abc-cell-a"><strong>A</strong></td>
+      <td>High</td>
+      <td>Numerical problems and detailed notes</td>
+      <td>Covered with real datasets in class</td>
+    </tr><tr>
+      <td>2</td>
+      <td>Hypothesis Testing (Type I/II errors, p-values)</td>
+      <td>Unit II</td>
+      <td class="abc-cell-a"><strong>A</strong></td>
+      <td>High</td>
+      <td>Numerical question bank provided</td>
+      <td>Conducted interactive simulations</td>
+    </tr><tr>
+      <td>3</td>
+      <td>ANOVA and Non-parametric tests</td>
+      <td>Unit III</td>
+      <td class="abc-cell-a"><strong>A</strong></td>
+      <td>High</td>
+      <td>Algorithm steps and Python coding sessions</td>
+      <td>Extra tutorial class taken</td>
+    </tr><tr>
+      <td>4</td>
+      <td>Time Series Analysis &amp; ARIMA</td>
+      <td>Unit IV</td>
+      <td class="abc-cell-b"><strong>B</strong></td>
+      <td>Medium</td>
+      <td>Practical demonstrations in computing lab</td>
+      <td>Assignment given</td>
+    </tr><tr>
+      <td>5</td>
+      <td>Data Visualization &amp; Ethics</td>
+      <td>Unit V</td>
+      <td class="abc-cell-c"><strong>C</strong></td>
+      <td>Essential Awareness</td>
+      <td>Case study discussions and presentations</td>
+      <td>Project based evaluation</td>
+    </tr></tbody></table><div class="chart-container"><svg width="300" height="200" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="150" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">ABC Distribution</text>
+    <line x1="45" y1="140" x2="280" y2="140" stroke="#eee" stroke-width="1"/><text x="42" y="144" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="120" x2="280" y2="120" stroke="#eee" stroke-width="1"/><text x="42" y="124" text-anchor="end" font-size="9" fill="#666">20</text><line x1="45" y1="100" x2="280" y2="100" stroke="#eee" stroke-width="1"/><text x="42" y="104" text-anchor="end" font-size="9" fill="#666">40</text><line x1="45" y1="80" x2="280" y2="80" stroke="#eee" stroke-width="1"/><text x="42" y="84" text-anchor="end" font-size="9" fill="#666">60</text><line x1="45" y1="60" x2="280" y2="60" stroke="#eee" stroke-width="1"/><text x="42" y="64" text-anchor="end" font-size="9" fill="#666">80</text><line x1="45" y1="40" x2="280" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">100</text>
+    <rect x="54" y="137" width="68" height="3" fill="#e74c3c" rx="3"/><rect x="130" y="139" width="68" height="1" fill="#f39c12" rx="3"/><rect x="206" y="139" width="68" height="1" fill="#27ae60" rx="3"/>
+    <text x="88" y="133" text-anchor="middle" font-size="10" fill="#333">3.0</text><text x="164" y="135" text-anchor="middle" font-size="10" fill="#333">1.0</text><text x="240" y="135" text-anchor="middle" font-size="10" fill="#333">1.0</text>
+    <text x="88" y="155" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 88 155)">A (High)</text><text x="164" y="155" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 164 155)">B (Moderate)</text><text x="240" y="155" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 240 155)">C (Low)</text>
+    
+    <line x1="50" y1="40" x2="50" y2="140" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="140" x2="280" y2="140" stroke="#999" stroke-width="1"/>
+  </svg></div></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">3</span>
+    <span class="section-title">Bloom&#39;s Taxonomy Classification</span>
+  </div><table>
+    <thead><tr><th>Unit</th><th>Topic</th><th>Bloom's Level</th><th>CO Mapping</th></tr></thead>
+    <tbody><tr>
+      <td>Unit I</td>
+      <td>Overview of Data Science &amp; Sampling</td>
+      <td><span class="blooms-badge blooms-understand">Understand</span></td>
+      <td>CO1</td>
+    </tr><tr>
+      <td>Unit II</td>
+      <td>Hypothesis Testing &amp; Distribution stats</td>
+      <td><span class="blooms-badge blooms-apply">Apply</span></td>
+      <td>CO2</td>
+    </tr><tr>
+      <td>Unit III</td>
+      <td>ANOVA &amp; Non-parametric Inference</td>
+      <td><span class="blooms-badge blooms-analyze">Analyze</span></td>
+      <td>CO3</td>
+    </tr><tr>
+      <td>Unit IV &amp; V</td>
+      <td>Model Evaluation &amp; Data Storytelling</td>
+      <td><span class="blooms-badge blooms-create">Create</span></td>
+      <td>CO4</td>
+    </tr></tbody></table><div class="chart-container"><svg width="500" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="250" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Bloom&#39;s Level Distribution</text>
+    <line x1="45" y1="160" x2="480" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="480" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">20</text><line x1="45" y1="112" x2="480" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">40</text><line x1="45" y1="88" x2="480" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">60</text><line x1="45" y1="64" x2="480" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">80</text><line x1="45" y1="40" x2="480" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">100</text>
+    <rect x="54" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/><rect x="125" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/><rect x="196" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/><rect x="267" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/><rect x="338" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/><rect x="409" y="159" width="63" height="1" fill="#1e3a5f" rx="3"/>
+    <text x="85.5" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="156.5" y="155" text-anchor="middle" font-size="10" fill="#333">1.0</text><text x="227.5" y="155" text-anchor="middle" font-size="10" fill="#333">1.0</text><text x="298.5" y="155" text-anchor="middle" font-size="10" fill="#333">1.0</text><text x="369.5" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="440.5" y="155" text-anchor="middle" font-size="10" fill="#333">1.0</text>
+    <text x="85.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 85.5 175)">Remember</text><text x="156.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 156.5 175)">Understand</text><text x="227.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 227.5 175)">Apply</text><text x="298.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 298.5 175)">Analyze</text><text x="369.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 369.5 175)">Evaluate</text><text x="440.5" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 440.5 175)">Create</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="480" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">4</span>
+    <span class="section-title">Deployment of Teaching and Learning Resources</span>
+  </div><div class="activity-block"><strong>Teaching Methodology:</strong><p>Interactive lectures, Smart classroom presentations, Case studies, Hands-on statistical programming labs, Expert guest lectures, and Continuous Quality Improvement reviews.</p></div><div class="activity-block">
+      <strong>Smart Classroom Activities:</strong>
+      <ul><li>Sampling Distributions &amp; Central Limit Theorem simulation on interactive whiteboard</li><li>Time Series Decomposition demo with live Python Jupyter notebook</li></ul>
+    </div><div class="activity-block">
+      <strong>Practical Demonstrations:</strong>
+      <ul><li>Hypothesis testing (t-test, ANOVA) on real medical datasets in Computing Lab 3</li><li>Data Cleaning &amp; Feature Engineering using Pandas &amp; Seaborn</li></ul>
+    </div><div class="activity-block">
+      <strong>Case Studies:</strong>
+      <ul><li>Predictive Analytics in Healthcare Patient Readmission</li><li>E-Commerce Customer Churn Analysis &amp; Retention Strategy</li></ul>
+    </div><div class="activity-block">
+      <strong>Expert Lectures:</strong>
+      <ul><li>Industry Trends in Machine Learning and Data Engineering by Er. Alok Mathur, Senior Data Architect</li></ul>
+    </div><div class="activity-block">
+      <strong>Assignments:</strong>
+      <ul><li>Assignment 1: Probability Distributions &amp; Hypothesis Formulation (CO1, CO2)</li><li>Assignment 2: Non-parametric Tests &amp; Data Storytelling Dashboards (CO3, CO4)</li></ul>
+    </div><div class="activity-block">
+      <strong>Revision Activities:</strong>
+      <ul><li>Midterm Pre-Exam Doubt Clearing &amp; Numerical Problem Solving (4 hours)</li><li>End-Semester Comprehensive Formula Revision &amp; Mock Questions (6 hours)</li></ul>
+    </div></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">5</span>
+    <span class="section-title">CO-PO-PSO Mapping Matrix and Justification</span>
+  </div><div class="mapping-legend">
+    <span class="ml-1">1 = Low Mapping</span>
+    <span class="ml-2">2 = Moderate Mapping</span>
+    <span class="ml-3">3 = Strong Mapping</span>
+    <span class="ml-blank">Blank = Not Mapped</span>
+  </div><div class="table-scroll"><table class="matrix-table">
+    <thead>
+      <tr>
+        <th>CO</th>
+        <th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th><th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th><th>PO12</th>
+        <th>PSO1</th><th>PSO2</th><th>PSO3</th>
+      </tr>
+    </thead>
+    <tbody><tr><td class="co-label">CO1</td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff3cd;font-weight:bold;text-align:center;">2</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff3cd;font-weight:bold;text-align:center;">2</td></tr><tr><td class="co-label">CO2</td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td></tr><tr><td class="co-label">CO3</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td></tr><tr><td class="co-label">CO4</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#fff;text-align:center;"></td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td><td style="background:#cce5ff;font-weight:bold;text-align:center;">3</td></tr></tbody></table></div><h3>Mapping Justifications</h3><table>
+      <thead><tr><th>CO</th><th>Justification</th></tr></thead>
+      <tbody><tr><td><strong>CO1</strong></td><td>Applies mathematics and foundational engineering concepts to understand the data science workflow.</td></tr><tr><td><strong>CO2</strong></td><td>Identifies, formulates, and prepares structured and unstructured data to analyze complex problems.</td></tr><tr><td><strong>CO3</strong></td><td>Designs statistical and analytical solutions using predictive models to address real-world needs.</td></tr><tr><td><strong>CO4</strong></td><td>Conducts investigations on data distributions through exploratory visualization to derive valid conclusions.</td></tr></tbody></table></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">6</span>
+    <span class="section-title">Faculty Profile, Course Prerequisites, and Student Demographics</span>
+  </div><table class="profile-table">
+    <tr><td><strong>Faculty Name</strong></td><td>Ms. Reena Sharma</td>
+        <td><strong>Designation</strong></td><td>Assistant Professor</td></tr>
+    <tr><td><strong>Department</strong></td><td>Department of Advance Computing</td>
+        <td><strong>Institution</strong></td><td>Poornima College of Engineering</td></tr>
+    <tr><td><strong>Course</strong></td><td>Foundations of Data Science</td>
+        <td><strong>Course Code</strong></td><td>243AI5-11</td></tr>
+    <tr><td><strong>Branch</strong></td><td>Computer Science &amp; Engineering (AI)</td>
+        <td><strong>Semester</strong></td><td>3</td></tr>
+    <tr><td><strong>Section</strong></td><td>D</td>
+        <td><strong>Total Students</strong></td><td>60</td></tr>
+    <tr><td><strong>Academic Session</strong></td><td>2025-2026</td>
+        <td><strong>Date of Report</strong></td><td>2026-03-15</td></tr>
+  </table></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">7</span>
+    <span class="section-title">Open Book Test (OBT) — Assessment Details</span>
+  </div><table class="assessment-info">
+    <tr><td><strong>Assessment Type</strong></td><td>Class Test</td>
+        <td><strong>Date</strong></td><td>—</td></tr>
+    <tr><td><strong>Maximum Marks</strong></td><td>20</td>
+        <td><strong>Weight in CO Attainment</strong></td><td>10%</td></tr>
+  </table><h4>Student Marks (Showing 20 of 60)</h4><table>
+      <thead><tr><th>#</th><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody><tr>
+        <td>1</td>
+        <td>24PCEAI001</td>
+        <td>Student 01</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>2</td>
+        <td>24PCEAI002</td>
+        <td>Student 02</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>3</td>
+        <td>24PCEAI003</td>
+        <td>Student 03</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>4</td>
+        <td>24PCEAI004</td>
+        <td>Student 04</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>5</td>
+        <td>24PCEAI005</td>
+        <td>Student 05</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>6</td>
+        <td>24PCEAI006</td>
+        <td>Student 06</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>7</td>
+        <td>24PCEAI007</td>
+        <td>Student 07</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>8</td>
+        <td>24PCEAI008</td>
+        <td>Student 08</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>9</td>
+        <td>24PCEAI009</td>
+        <td>Student 09</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>10</td>
+        <td>24PCEAI010</td>
+        <td>Student 10</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>11</td>
+        <td>24PCEAI011</td>
+        <td>Student 11</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>12</td>
+        <td>24PCEAI012</td>
+        <td>Student 12</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>13</td>
+        <td>24PCEAI013</td>
+        <td>Student 13</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>14</td>
+        <td>24PCEAI014</td>
+        <td>Student 14</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>15</td>
+        <td>24PCEAI015</td>
+        <td>Student 15</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>16</td>
+        <td>24PCEAI016</td>
+        <td>Student 16</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>17</td>
+        <td>24PCEAI017</td>
+        <td>Student 17</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>18</td>
+        <td>24PCEAI018</td>
+        <td>Student 18</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>19</td>
+        <td>24PCEAI019</td>
+        <td>Student 19</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>20</td>
+        <td>24PCEAI020</td>
+        <td>Student 20</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Class Average</strong></td>
+      <td><strong>0.00</strong></td>
+      <td><strong>0.0%</strong></td>
+    </tr></tbody></table><div class="chart-container"><svg width="400" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="200" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Marks Distribution</text>
+    <line x1="45" y1="160" x2="380" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="380" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">12</text><line x1="45" y1="112" x2="380" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">24</text><line x1="45" y1="88" x2="380" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">36</text><line x1="45" y1="64" x2="380" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">48</text><line x1="45" y1="40" x2="380" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">60</text>
+    <rect x="54" y="40" width="58" height="120" fill="#e74c3c" rx="3"/><rect x="120" y="159" width="58" height="1" fill="#e67e22" rx="3"/><rect x="186" y="159" width="58" height="1" fill="#f1c40f" rx="3"/><rect x="252" y="159" width="58" height="1" fill="#2ecc71" rx="3"/><rect x="318" y="159" width="58" height="1" fill="#27ae60" rx="3"/>
+    <text x="83" y="172" text-anchor="middle" font-size="10" fill="#333">60.0</text><text x="149" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="215" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="281" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="347" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text>
+    <text x="83" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 175)">0-39</text><text x="149" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 175)">40-59</text><text x="215" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 175)">60-74</text><text x="281" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 175)">75-89</text><text x="347" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 175)">90-100</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="380" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div><h4>CO-wise Attainment</h4><table>
+      <thead><tr><th>CO</th><th>Pass Count</th><th>Total</th><th>Attainment %</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>57</td>
+        <td>60</td>
+        <td>95.00%</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>56</td>
+        <td>60</td>
+        <td>93.33%</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>46</td>
+        <td>60</td>
+        <td>76.67%</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>47</td>
+        <td>60</td>
+        <td>78.33%</td>
+      </tr></tbody></table></section><div class="page-break"></div><section class="report-section"><div class="section-header">
+    <span class="section-num">8</span>
+    <span class="section-title">Continuous Assignments — Assessment Details</span>
+  </div><table class="assessment-info">
+    <tr><td><strong>Assessment Type</strong></td><td>Assignment</td>
+        <td><strong>Date</strong></td><td>—</td></tr>
+    <tr><td><strong>Maximum Marks</strong></td><td>20</td>
+        <td><strong>Weight in CO Attainment</strong></td><td>10%</td></tr>
+  </table><h4>Student Marks (Showing 20 of 60)</h4><table>
+      <thead><tr><th>#</th><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody><tr>
+        <td>1</td>
+        <td>24PCEAI001</td>
+        <td>Student 01</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>2</td>
+        <td>24PCEAI002</td>
+        <td>Student 02</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>3</td>
+        <td>24PCEAI003</td>
+        <td>Student 03</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>4</td>
+        <td>24PCEAI004</td>
+        <td>Student 04</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>5</td>
+        <td>24PCEAI005</td>
+        <td>Student 05</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>6</td>
+        <td>24PCEAI006</td>
+        <td>Student 06</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>7</td>
+        <td>24PCEAI007</td>
+        <td>Student 07</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>8</td>
+        <td>24PCEAI008</td>
+        <td>Student 08</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>9</td>
+        <td>24PCEAI009</td>
+        <td>Student 09</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>10</td>
+        <td>24PCEAI010</td>
+        <td>Student 10</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>11</td>
+        <td>24PCEAI011</td>
+        <td>Student 11</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>12</td>
+        <td>24PCEAI012</td>
+        <td>Student 12</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>13</td>
+        <td>24PCEAI013</td>
+        <td>Student 13</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>14</td>
+        <td>24PCEAI014</td>
+        <td>Student 14</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>15</td>
+        <td>24PCEAI015</td>
+        <td>Student 15</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>16</td>
+        <td>24PCEAI016</td>
+        <td>Student 16</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>17</td>
+        <td>24PCEAI017</td>
+        <td>Student 17</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>18</td>
+        <td>24PCEAI018</td>
+        <td>Student 18</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>19</td>
+        <td>24PCEAI019</td>
+        <td>Student 19</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>20</td>
+        <td>24PCEAI020</td>
+        <td>Student 20</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Class Average</strong></td>
+      <td><strong>0.00</strong></td>
+      <td><strong>0.0%</strong></td>
+    </tr></tbody></table><div class="chart-container"><svg width="400" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="200" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Marks Distribution</text>
+    <line x1="45" y1="160" x2="380" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="380" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">12</text><line x1="45" y1="112" x2="380" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">24</text><line x1="45" y1="88" x2="380" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">36</text><line x1="45" y1="64" x2="380" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">48</text><line x1="45" y1="40" x2="380" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">60</text>
+    <rect x="54" y="40" width="58" height="120" fill="#e74c3c" rx="3"/><rect x="120" y="159" width="58" height="1" fill="#e67e22" rx="3"/><rect x="186" y="159" width="58" height="1" fill="#f1c40f" rx="3"/><rect x="252" y="159" width="58" height="1" fill="#2ecc71" rx="3"/><rect x="318" y="159" width="58" height="1" fill="#27ae60" rx="3"/>
+    <text x="83" y="172" text-anchor="middle" font-size="10" fill="#333">60.0</text><text x="149" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="215" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="281" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="347" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text>
+    <text x="83" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 175)">0-39</text><text x="149" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 175)">40-59</text><text x="215" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 175)">60-74</text><text x="281" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 175)">75-89</text><text x="347" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 175)">90-100</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="380" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div><h4>CO-wise Attainment</h4><table>
+      <thead><tr><th>CO</th><th>Pass Count</th><th>Total</th><th>Attainment %</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>60</td>
+        <td>60</td>
+        <td>100.00%</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>58</td>
+        <td>60</td>
+        <td>96.67%</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>55</td>
+        <td>60</td>
+        <td>91.67%</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>49</td>
+        <td>60</td>
+        <td>81.67%</td>
+      </tr></tbody></table></section><div class="page-break"></div><section class="report-section"><div class="section-header">
+    <span class="section-num">9</span>
+    <span class="section-title">Mid-Term Examination I — Assessment Details</span>
+  </div><table class="assessment-info">
+    <tr><td><strong>Assessment Type</strong></td><td>Midterm</td>
+        <td><strong>Date</strong></td><td>—</td></tr>
+    <tr><td><strong>Maximum Marks</strong></td><td>60</td>
+        <td><strong>Weight in CO Attainment</strong></td><td>30%</td></tr>
+  </table><h4>Student Marks (Showing 20 of 60)</h4><table>
+      <thead><tr><th>#</th><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody><tr>
+        <td>1</td>
+        <td>24PCEAI001</td>
+        <td>Student 01</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>2</td>
+        <td>24PCEAI002</td>
+        <td>Student 02</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>3</td>
+        <td>24PCEAI003</td>
+        <td>Student 03</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>4</td>
+        <td>24PCEAI004</td>
+        <td>Student 04</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>5</td>
+        <td>24PCEAI005</td>
+        <td>Student 05</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>6</td>
+        <td>24PCEAI006</td>
+        <td>Student 06</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>7</td>
+        <td>24PCEAI007</td>
+        <td>Student 07</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>8</td>
+        <td>24PCEAI008</td>
+        <td>Student 08</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>9</td>
+        <td>24PCEAI009</td>
+        <td>Student 09</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>10</td>
+        <td>24PCEAI010</td>
+        <td>Student 10</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>11</td>
+        <td>24PCEAI011</td>
+        <td>Student 11</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>12</td>
+        <td>24PCEAI012</td>
+        <td>Student 12</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>13</td>
+        <td>24PCEAI013</td>
+        <td>Student 13</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>14</td>
+        <td>24PCEAI014</td>
+        <td>Student 14</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>15</td>
+        <td>24PCEAI015</td>
+        <td>Student 15</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>16</td>
+        <td>24PCEAI016</td>
+        <td>Student 16</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>17</td>
+        <td>24PCEAI017</td>
+        <td>Student 17</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>18</td>
+        <td>24PCEAI018</td>
+        <td>Student 18</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>19</td>
+        <td>24PCEAI019</td>
+        <td>Student 19</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>20</td>
+        <td>24PCEAI020</td>
+        <td>Student 20</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Class Average</strong></td>
+      <td><strong>0.00</strong></td>
+      <td><strong>0.0%</strong></td>
+    </tr></tbody></table><div class="chart-container"><svg width="400" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="200" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Marks Distribution</text>
+    <line x1="45" y1="160" x2="380" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="380" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">12</text><line x1="45" y1="112" x2="380" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">24</text><line x1="45" y1="88" x2="380" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">36</text><line x1="45" y1="64" x2="380" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">48</text><line x1="45" y1="40" x2="380" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">60</text>
+    <rect x="54" y="40" width="58" height="120" fill="#e74c3c" rx="3"/><rect x="120" y="159" width="58" height="1" fill="#e67e22" rx="3"/><rect x="186" y="159" width="58" height="1" fill="#f1c40f" rx="3"/><rect x="252" y="159" width="58" height="1" fill="#2ecc71" rx="3"/><rect x="318" y="159" width="58" height="1" fill="#27ae60" rx="3"/>
+    <text x="83" y="172" text-anchor="middle" font-size="10" fill="#333">60.0</text><text x="149" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="215" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="281" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="347" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text>
+    <text x="83" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 175)">0-39</text><text x="149" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 175)">40-59</text><text x="215" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 175)">60-74</text><text x="281" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 175)">75-89</text><text x="347" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 175)">90-100</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="380" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div><h4>CO-wise Attainment</h4><table>
+      <thead><tr><th>CO</th><th>Pass Count</th><th>Total</th><th>Attainment %</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>59</td>
+        <td>60</td>
+        <td>98.33%</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>49</td>
+        <td>60</td>
+        <td>81.67%</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>0</td>
+        <td>60</td>
+        <td>0.00%</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>0</td>
+        <td>60</td>
+        <td>0.00%</td>
+      </tr></tbody></table></section><div class="page-break"></div><section class="report-section"><div class="section-header">
+    <span class="section-num">10</span>
+    <span class="section-title">Mid-Term Examination II — Assessment Details</span>
+  </div><table class="assessment-info">
+    <tr><td><strong>Assessment Type</strong></td><td>Midterm</td>
+        <td><strong>Date</strong></td><td>—</td></tr>
+    <tr><td><strong>Maximum Marks</strong></td><td>60</td>
+        <td><strong>Weight in CO Attainment</strong></td><td>30%</td></tr>
+  </table><h4>Student Marks (Showing 20 of 60)</h4><table>
+      <thead><tr><th>#</th><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody><tr>
+        <td>1</td>
+        <td>24PCEAI001</td>
+        <td>Student 01</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>2</td>
+        <td>24PCEAI002</td>
+        <td>Student 02</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>3</td>
+        <td>24PCEAI003</td>
+        <td>Student 03</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>4</td>
+        <td>24PCEAI004</td>
+        <td>Student 04</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>5</td>
+        <td>24PCEAI005</td>
+        <td>Student 05</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>6</td>
+        <td>24PCEAI006</td>
+        <td>Student 06</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>7</td>
+        <td>24PCEAI007</td>
+        <td>Student 07</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>8</td>
+        <td>24PCEAI008</td>
+        <td>Student 08</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>9</td>
+        <td>24PCEAI009</td>
+        <td>Student 09</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>10</td>
+        <td>24PCEAI010</td>
+        <td>Student 10</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>11</td>
+        <td>24PCEAI011</td>
+        <td>Student 11</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>12</td>
+        <td>24PCEAI012</td>
+        <td>Student 12</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>13</td>
+        <td>24PCEAI013</td>
+        <td>Student 13</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>14</td>
+        <td>24PCEAI014</td>
+        <td>Student 14</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>15</td>
+        <td>24PCEAI015</td>
+        <td>Student 15</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>16</td>
+        <td>24PCEAI016</td>
+        <td>Student 16</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>17</td>
+        <td>24PCEAI017</td>
+        <td>Student 17</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>18</td>
+        <td>24PCEAI018</td>
+        <td>Student 18</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>19</td>
+        <td>24PCEAI019</td>
+        <td>Student 19</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>20</td>
+        <td>24PCEAI020</td>
+        <td>Student 20</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Class Average</strong></td>
+      <td><strong>0.00</strong></td>
+      <td><strong>0.0%</strong></td>
+    </tr></tbody></table><div class="chart-container"><svg width="400" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="200" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Marks Distribution</text>
+    <line x1="45" y1="160" x2="380" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="380" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">12</text><line x1="45" y1="112" x2="380" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">24</text><line x1="45" y1="88" x2="380" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">36</text><line x1="45" y1="64" x2="380" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">48</text><line x1="45" y1="40" x2="380" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">60</text>
+    <rect x="54" y="40" width="58" height="120" fill="#e74c3c" rx="3"/><rect x="120" y="159" width="58" height="1" fill="#e67e22" rx="3"/><rect x="186" y="159" width="58" height="1" fill="#f1c40f" rx="3"/><rect x="252" y="159" width="58" height="1" fill="#2ecc71" rx="3"/><rect x="318" y="159" width="58" height="1" fill="#27ae60" rx="3"/>
+    <text x="83" y="172" text-anchor="middle" font-size="10" fill="#333">60.0</text><text x="149" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="215" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="281" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="347" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text>
+    <text x="83" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 175)">0-39</text><text x="149" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 175)">40-59</text><text x="215" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 175)">60-74</text><text x="281" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 175)">75-89</text><text x="347" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 175)">90-100</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="380" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div><h4>CO-wise Attainment</h4><table>
+      <thead><tr><th>CO</th><th>Pass Count</th><th>Total</th><th>Attainment %</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>0</td>
+        <td>60</td>
+        <td>0.00%</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>0</td>
+        <td>60</td>
+        <td>0.00%</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>49</td>
+        <td>60</td>
+        <td>81.67%</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>45</td>
+        <td>60</td>
+        <td>75.00%</td>
+      </tr></tbody></table></section><div class="page-break"></div><section class="report-section"><div class="section-header">
+    <span class="section-num">11</span>
+    <span class="section-title">RTU End Semester Examination (ESE) — Assessment Details</span>
+  </div><table class="assessment-info">
+    <tr><td><strong>Assessment Type</strong></td><td>University Exam</td>
+        <td><strong>Date</strong></td><td>—</td></tr>
+    <tr><td><strong>Maximum Marks</strong></td><td>100</td>
+        <td><strong>Weight in CO Attainment</strong></td><td>20%</td></tr>
+  </table><h4>Student Marks (Showing 20 of 60)</h4><table>
+      <thead><tr><th>#</th><th>Student ID</th><th>Name</th><th>Marks</th><th>Percentage</th></tr></thead>
+      <tbody><tr>
+        <td>1</td>
+        <td>24PCEAI001</td>
+        <td>Student 01</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>2</td>
+        <td>24PCEAI002</td>
+        <td>Student 02</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>3</td>
+        <td>24PCEAI003</td>
+        <td>Student 03</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>4</td>
+        <td>24PCEAI004</td>
+        <td>Student 04</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>5</td>
+        <td>24PCEAI005</td>
+        <td>Student 05</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>6</td>
+        <td>24PCEAI006</td>
+        <td>Student 06</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>7</td>
+        <td>24PCEAI007</td>
+        <td>Student 07</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>8</td>
+        <td>24PCEAI008</td>
+        <td>Student 08</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>9</td>
+        <td>24PCEAI009</td>
+        <td>Student 09</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>10</td>
+        <td>24PCEAI010</td>
+        <td>Student 10</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>11</td>
+        <td>24PCEAI011</td>
+        <td>Student 11</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>12</td>
+        <td>24PCEAI012</td>
+        <td>Student 12</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>13</td>
+        <td>24PCEAI013</td>
+        <td>Student 13</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>14</td>
+        <td>24PCEAI014</td>
+        <td>Student 14</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>15</td>
+        <td>24PCEAI015</td>
+        <td>Student 15</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>16</td>
+        <td>24PCEAI016</td>
+        <td>Student 16</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>17</td>
+        <td>24PCEAI017</td>
+        <td>Student 17</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>18</td>
+        <td>24PCEAI018</td>
+        <td>Student 18</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>19</td>
+        <td>24PCEAI019</td>
+        <td>Student 19</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr>
+        <td>20</td>
+        <td>24PCEAI020</td>
+        <td>Student 20</td>
+        <td>—</td>
+        <td>0.0%</td>
+      </tr><tr class="total-row">
+      <td colspan="3"><strong>Class Average</strong></td>
+      <td><strong>0.00</strong></td>
+      <td><strong>0.0%</strong></td>
+    </tr></tbody></table><div class="chart-container"><svg width="400" height="220" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="200" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">Marks Distribution</text>
+    <line x1="45" y1="160" x2="380" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="136" x2="380" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">12</text><line x1="45" y1="112" x2="380" y2="112" stroke="#eee" stroke-width="1"/><text x="42" y="116" text-anchor="end" font-size="9" fill="#666">24</text><line x1="45" y1="88" x2="380" y2="88" stroke="#eee" stroke-width="1"/><text x="42" y="92" text-anchor="end" font-size="9" fill="#666">36</text><line x1="45" y1="64" x2="380" y2="64" stroke="#eee" stroke-width="1"/><text x="42" y="68" text-anchor="end" font-size="9" fill="#666">48</text><line x1="45" y1="40" x2="380" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">60</text>
+    <rect x="54" y="40" width="58" height="120" fill="#e74c3c" rx="3"/><rect x="120" y="159" width="58" height="1" fill="#e67e22" rx="3"/><rect x="186" y="159" width="58" height="1" fill="#f1c40f" rx="3"/><rect x="252" y="159" width="58" height="1" fill="#2ecc71" rx="3"/><rect x="318" y="159" width="58" height="1" fill="#27ae60" rx="3"/>
+    <text x="83" y="172" text-anchor="middle" font-size="10" fill="#333">60.0</text><text x="149" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="215" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="281" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text><text x="347" y="155" text-anchor="middle" font-size="10" fill="#333">0.0</text>
+    <text x="83" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 175)">0-39</text><text x="149" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 175)">40-59</text><text x="215" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 175)">60-74</text><text x="281" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 175)">75-89</text><text x="347" y="175" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 175)">90-100</text>
+    
+    <line x1="50" y1="40" x2="50" y2="160" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="160" x2="380" y2="160" stroke="#999" stroke-width="1"/>
+  </svg></div><h4>CO-wise Attainment</h4><table>
+      <thead><tr><th>CO</th><th>Pass Count</th><th>Total</th><th>Attainment %</th></tr></thead>
+      <tbody><tr>
+        <td><strong>CO1</strong></td>
+        <td>51</td>
+        <td>60</td>
+        <td>85.00%</td>
+      </tr><tr>
+        <td><strong>CO2</strong></td>
+        <td>48</td>
+        <td>60</td>
+        <td>80.00%</td>
+      </tr><tr>
+        <td><strong>CO3</strong></td>
+        <td>38</td>
+        <td>60</td>
+        <td>63.33%</td>
+      </tr><tr>
+        <td><strong>CO4</strong></td>
+        <td>35</td>
+        <td>60</td>
+        <td>58.33%</td>
+      </tr></tbody></table></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">13</span>
+    <span class="section-title">CO Attainment Summary and Gap Analysis</span>
+  </div><div class="config-info">
+      <strong>Attainment Configuration Used:</strong>
+      Direct Assessment Weightage: 80% |
+      Indirect Assessment Weightage: 20% |
+      Target: 70% |
+      Passing Threshold: 60% |
+      Level 1: ≥40% | Level 2: ≥60% | Level 3: ≥70%
+    </div><table>
+    <thead><tr>
+      <th>CO</th>
+      <th>Target (%)</th>
+      <th>Attained (%)</th>
+      <th>Gap</th>
+      <th>Level</th>
+      <th>Status</th>
+    </tr></thead>
+    <tbody><tr class="row-danger">
+      <td><strong>CO1</strong></td>
+      <td>70</td>
+      <td>67.80</td>
+      <td>+2.20</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>CO2</strong></td>
+      <td>70</td>
+      <td>62.00</td>
+      <td>+8.00</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>CO3</strong></td>
+      <td>70</td>
+      <td>58.80</td>
+      <td>+11.20</td>
+      <td>1</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>CO4</strong></td>
+      <td>70</td>
+      <td>54.14</td>
+      <td>+15.86</td>
+      <td>1</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr></tbody></table><div class="chart-container"><svg width="500" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="250" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">CO Attainment vs Target</text>
+    <line x1="45" y1="190" x2="480" y2="190" stroke="#eee" stroke-width="1"/><text x="42" y="194" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="160" x2="480" y2="160" stroke="#eee" stroke-width="1"/><text x="42" y="164" text-anchor="end" font-size="9" fill="#666">20</text><line x1="45" y1="130" x2="480" y2="130" stroke="#eee" stroke-width="1"/><text x="42" y="134" text-anchor="end" font-size="9" fill="#666">40</text><line x1="45" y1="100" x2="480" y2="100" stroke="#eee" stroke-width="1"/><text x="42" y="104" text-anchor="end" font-size="9" fill="#666">60</text><line x1="45" y1="70" x2="480" y2="70" stroke="#eee" stroke-width="1"/><text x="42" y="74" text-anchor="end" font-size="9" fill="#666">80</text><line x1="45" y1="40" x2="480" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">100</text>
+    <rect x="54" y="89" width="99" height="101" fill="#e74c3c" rx="3"/><rect x="161" y="97" width="99" height="93" fill="#e74c3c" rx="3"/><rect x="268" y="102" width="99" height="88" fill="#e74c3c" rx="3"/><rect x="375" y="109" width="99" height="81" fill="#e74c3c" rx="3"/>
+    <text x="103.5" y="85" text-anchor="middle" font-size="10" fill="#333">67.8</text><text x="210.5" y="93" text-anchor="middle" font-size="10" fill="#333">62.0</text><text x="317.5" y="98" text-anchor="middle" font-size="10" fill="#333">58.8</text><text x="424.5" y="105" text-anchor="middle" font-size="10" fill="#333">54.1</text>
+    <text x="103.5" y="205" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 103.5 205)">CO1</text><text x="210.5" y="205" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 210.5 205)">CO2</text><text x="317.5" y="205" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 317.5 205)">CO3</text><text x="424.5" y="205" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 424.5 205)">CO4</text>
+    <line x1="50" y1="85" x2="480" y2="85" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="482" y="89" font-size="9" fill="#e74c3c">Target</text>
+    <line x1="50" y1="40" x2="50" y2="190" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="190" x2="480" y2="190" stroke="#999" stroke-width="1"/>
+  </svg></div></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">14</span>
+    <span class="section-title">PO and PSO Attainment Through CO</span>
+  </div><h3>Programme Outcomes (PO) Attainment</h3><table>
+    <thead><tr>
+      <th>PO</th>
+      <th>Target (%)</th>
+      <th>Attained (%)</th>
+      <th>Gap</th>
+      <th>Level</th>
+      <th>Status</th>
+    </tr></thead>
+    <tbody><tr class="row-danger">
+      <td><strong>PO1</strong></td>
+      <td>70</td>
+      <td>67.80</td>
+      <td>+2.20</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PO2</strong></td>
+      <td>70</td>
+      <td>62.00</td>
+      <td>+8.00</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PO3</strong></td>
+      <td>70</td>
+      <td>58.80</td>
+      <td>+11.20</td>
+      <td>1</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PO4</strong></td>
+      <td>70</td>
+      <td>54.14</td>
+      <td>+15.86</td>
+      <td>1</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="">
+      <td><strong>PO5</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO6</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO7</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO8</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO9</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO10</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="">
+      <td><strong>PO11</strong></td>
+      <td>70</td>
+      <td>N/A</td>
+      <td>N/A</td>
+      <td>—</td>
+      <td><span class="badge badge-secondary">N/A</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PO12</strong></td>
+      <td>70</td>
+      <td>60.69</td>
+      <td>+9.31</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr></tbody></table><h3>Programme Specific Outcomes (PSO) Attainment</h3><table>
+    <thead><tr>
+      <th>PSO</th>
+      <th>Target (%)</th>
+      <th>Attained (%)</th>
+      <th>Gap</th>
+      <th>Level</th>
+      <th>Status</th>
+    </tr></thead>
+    <tbody><tr class="row-danger">
+      <td><strong>PSO1</strong></td>
+      <td>70</td>
+      <td>64.32</td>
+      <td>+5.68</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PSO2</strong></td>
+      <td>70</td>
+      <td>56.47</td>
+      <td>+13.53</td>
+      <td>1</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr><tr class="row-danger">
+      <td><strong>PSO3</strong></td>
+      <td>70</td>
+      <td>60.04</td>
+      <td>+9.96</td>
+      <td>2</td>
+      <td><span class="badge badge-danger">✗ Gap</span></td>
+    </tr></tbody></table><div class="chart-container"><svg width="600" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+    <text x="300" y="18" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a5f">PO/PSO Attainment</text>
+    <line x1="45" y1="200" x2="580" y2="200" stroke="#eee" stroke-width="1"/><text x="42" y="204" text-anchor="end" font-size="9" fill="#666">0</text><line x1="45" y1="168" x2="580" y2="168" stroke="#eee" stroke-width="1"/><text x="42" y="172" text-anchor="end" font-size="9" fill="#666">20</text><line x1="45" y1="136" x2="580" y2="136" stroke="#eee" stroke-width="1"/><text x="42" y="140" text-anchor="end" font-size="9" fill="#666">40</text><line x1="45" y1="104" x2="580" y2="104" stroke="#eee" stroke-width="1"/><text x="42" y="108" text-anchor="end" font-size="9" fill="#666">60</text><line x1="45" y1="72" x2="580" y2="72" stroke="#eee" stroke-width="1"/><text x="42" y="76" text-anchor="end" font-size="9" fill="#666">80</text><line x1="45" y1="40" x2="580" y2="40" stroke="#eee" stroke-width="1"/><text x="42" y="44" text-anchor="end" font-size="9" fill="#666">100</text>
+    <rect x="54" y="92" width="58" height="108" fill="#e74c3c" rx="3"/><rect x="120" y="101" width="58" height="99" fill="#e74c3c" rx="3"/><rect x="186" y="106" width="58" height="94" fill="#e74c3c" rx="3"/><rect x="252" y="114" width="58" height="86" fill="#e74c3c" rx="3"/><rect x="318" y="103" width="58" height="97" fill="#e74c3c" rx="3"/><rect x="384" y="98" width="58" height="102" fill="#e74c3c" rx="3"/><rect x="450" y="110" width="58" height="90" fill="#e74c3c" rx="3"/><rect x="516" y="104" width="58" height="96" fill="#e74c3c" rx="3"/>
+    <text x="83" y="88" text-anchor="middle" font-size="10" fill="#333">67.8</text><text x="149" y="97" text-anchor="middle" font-size="10" fill="#333">62.0</text><text x="215" y="102" text-anchor="middle" font-size="10" fill="#333">58.8</text><text x="281" y="110" text-anchor="middle" font-size="10" fill="#333">54.1</text><text x="347" y="99" text-anchor="middle" font-size="10" fill="#333">60.7</text><text x="413" y="94" text-anchor="middle" font-size="10" fill="#333">64.3</text><text x="479" y="106" text-anchor="middle" font-size="10" fill="#333">56.5</text><text x="545" y="100" text-anchor="middle" font-size="10" fill="#333">60.0</text>
+    <text x="83" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 83 215)">PO1</text><text x="149" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 149 215)">PO2</text><text x="215" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 215 215)">PO3</text><text x="281" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 281 215)">PO4</text><text x="347" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 347 215)">PO12</text><text x="413" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 413 215)">PSO1</text><text x="479" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 479 215)">PSO2</text><text x="545" y="215" text-anchor="middle" font-size="10" fill="#444" transform="rotate(-30 545 215)">PSO3</text>
+    <line x1="50" y1="88" x2="580" y2="88" stroke="#e74c3c" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="582" y="92" font-size="9" fill="#e74c3c">Target</text>
+    <line x1="50" y1="40" x2="50" y2="200" stroke="#999" stroke-width="1"/>
+    <line x1="50" y1="200" x2="580" y2="200" stroke="#999" stroke-width="1"/>
+  </svg></div></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">15</span>
+    <span class="section-title">Gap Identification and Bridging Activities</span>
+  </div><table>
+    <thead><tr>
+      <th>CO</th>
+      <th>Identified Weakness</th>
+      <th>Reason for Gap</th>
+      <th>Corrective Action</th>
+      <th>Follow-up</th>
+    </tr></thead>
+    <tbody><tr>
+      <td><strong></strong></td>
+      <td></td>
+      <td>Students found mathematical derivation and multi-variate indexing challenging in timed examinations.</td>
+      <td>Extra classes for coding in Python will be scheduled with hands-on practice problems.</td>
+      <td></td>
+    </tr><tr>
+      <td><strong></strong></td>
+      <td></td>
+      <td>Students struggled with descriptive scenario questions requiring synthesis of multiple algorithms.</td>
+      <td>Introduce model question papers, case-study assignments, and pre-exam mock tests.</td>
+      <td></td>
+    </tr></tbody></table></section>
+  <div class="page-break"></div>
+
+  <section class="report-section"><div class="section-header">
+    <span class="section-num">16</span>
+    <span class="section-title">Final Course Analysis and Faculty CQI Comments</span>
+  </div><div class="summary-box">
+    <h3>Overall Course Attainment Summary</h3>
+    <table>
+      <tr><td>Total COs</td><td>4</td></tr>
+      <tr><td>COs with Data</td><td>4</td></tr>
+      <tr><td>COs Meeting Target</td><td>—</td></tr>
+      <tr><td>Overall Direct Attainment</td><td>60.69%</td></tr>
+    </table>
+  </div><h3>Faculty Observations</h3><p>Students demonstrated strong engagement in foundational Data Science concepts and Python implementations. Performance in internal assessments (Midterm I &amp; II) was excellent, with strong attainment in CO1 and CO2.</p><h3>Continuous Quality Improvement (CQI) Comments</h3><p>Continuous Quality Improvement requires deepening practical statistical modeling. We will integrate Google Colab worksheets directly into regular lectures and conduct weekly coding sprints.</p><h3>Remedial Activities Undertaken</h3><p>Conducted 4 hours of dedicated doubt clearing sessions on ANOVA, non-parametric tests, and ARIMA diagnostics. Provided comprehensive solved numerical question banks.</p><h3>Suggestions for Next Academic Session</h3><p>Recommend setting up a dedicated AI/Data Science hardware laboratory and expanding the syllabus to include an introduction to Large Language Model data pipelines.</p><div class="signature-block">
+    <div class="sig-col">
+      <div class="sig-line"></div>
+      <p>Faculty Signature</p>
+      <p>—</p>
+    </div>
+    <div class="sig-col">
+      <div class="sig-line"></div>
+      <p>HOD Signature</p>
+    </div>
+    <div class="sig-col">
+      <div class="sig-line"></div>
+      <p>Principal Signature</p>
+    </div>
+  </div></section>
+
+</div>
+
+<script>
+  // Page number placeholder (browser print handles actual pagination)
+  document.querySelectorAll('.page-num').forEach((el, i) => { el.textContent = i + 1; });
+</script>
+
+</body>
+</html>

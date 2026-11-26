@@ -1,0 +1,2947 @@
+{
+  "courseInfo": {
+    "institutionName": "Poornima College of Engineering",
+    "department": "Department of Advance Computing",
+    "campus": "Main Campus, Jaipur",
+    "academicSession": "2025-2026",
+    "facultyName": "Ms. Reena Sharma",
+    "facultyDesignation": "Assistant Professor",
+    "courseName": "Foundations of Data Science",
+    "courseCode": "243AI5-11",
+    "branch": "Computer Science & Engineering (AI)",
+    "year": 2,
+    "semester": "3",
+    "section": "D",
+    "totalStudents": 60,
+    "dateOfReport": "2026-03-15"
+  },
+  "syllabus": [
+    {
+      "unitNo": "Unit I",
+      "title": "Descriptive Statistics & Overview of Data Science",
+      "plannedHours": 6,
+      "actualHours": 6,
+      "topics": [
+        "Sampling and Sampling Distributions",
+        "Point estimation and interval estimation",
+        "Confidence intervals and hypothesis testing",
+        "Overview of Data Science"
+      ]
+    },
+    {
+      "unitNo": "Unit II",
+      "title": "Hypothesis Testing & Sampling Distributions",
+      "plannedHours": 8,
+      "actualHours": 8,
+      "topics": [
+        "None and alternative hypotheses",
+        "p-values and significance levels",
+        "Type I and Type II errors",
+        "Simple random & Stratified sampling",
+        "Sampling Distributions of sample statistics"
+      ]
+    },
+    {
+      "unitNo": "Unit III",
+      "title": "Parametric and Non-parametric Tests",
+      "plannedHours": 10,
+      "actualHours": 10,
+      "topics": [
+        "t-tests (independent & paired samples)",
+        "Analysis of variance (ANOVA)",
+        "Chi-squared tests",
+        "Wilcoxon signed-rank & Mann-Whitney U-test",
+        "Kruskal-Wallis & Kolmogorov-Smirnov test"
+      ]
+    },
+    {
+      "unitNo": "Unit IV",
+      "title": "Model Evaluation & Time Series Analysis",
+      "plannedHours": 8,
+      "actualHours": 8,
+      "topics": [
+        "Model evaluation metrics and interpretation",
+        "Time series data and trend components",
+        "Autocorrelation and partial autocorrelation",
+        "ARIMA model formulation"
+      ]
+    },
+    {
+      "unitNo": "Unit V",
+      "title": "Data Visualization & Ethics in Data Science",
+      "plannedHours": 8,
+      "actualHours": 8,
+      "topics": [
+        "Storytelling through effective visualization",
+        "Statistical plot designs and dashboards",
+        "Ethical considerations in data collection",
+        "Privacy, fairness, and governance in AI"
+      ]
+    }
+  ],
+  "courseObjectives": [
+    "Understand the fundamental concepts of Data Science, statistical distributions, and hypothesis testing.",
+    "Explore parametric and non-parametric statistical methods for data analysis.",
+    "Master data collection, management, cleaning, and storage techniques.",
+    "Build predictive models, time series analysis, and apply visualization techniques for effective data storytelling."
+  ],
+  "textbooks": [
+    {
+      "code": "T1",
+      "title": "Introduction to Data Science",
+      "authors": "B. Uma Maheshwari, R. Sujatha",
+      "publisher": "Wiley"
+    },
+    {
+      "code": "T2",
+      "title": "Data Science & Analytics",
+      "authors": "V. K. Jain",
+      "publisher": "Khanna Publishing"
+    }
+  ],
+  "referenceBooks": [
+    {
+      "code": "R1",
+      "title": "Data Science from Scratch",
+      "authors": "Joel Grus",
+      "publisher": "O'Reilly"
+    },
+    {
+      "code": "R2",
+      "title": "Data Science for Beginners",
+      "authors": "Andrew Park",
+      "publisher": "Wiley"
+    }
+  ],
+  "onlineResources": [
+    {
+      "name": "NPTEL NOC-IITM: Introduction to Data Science",
+      "url": "https://nptel.ac.in/courses/106106212"
+    },
+    {
+      "name": "Analytics Vidhya Data Science Portal",
+      "url": "https://www.analyticsvidhya.com"
+    }
+  ],
+  "courseOutcomes": [
+    {
+      "id": "CO1",
+      "code": "CO1",
+      "description": "Understand the Data Science process and describe the significance of data science.",
+      "targetAttainment": 3.0
+    },
+    {
+      "id": "CO2",
+      "code": "CO2",
+      "description": "Explain how data is collected, managed and stored for data science.",
+      "targetAttainment": 3.0
+    },
+    {
+      "id": "CO3",
+      "code": "CO3",
+      "description": "Build, and prepare data for use with a variety of statistical methods and models.",
+      "targetAttainment": 3.0
+    },
+    {
+      "id": "CO4",
+      "code": "CO4",
+      "description": "Analyze Data using various Visualization techniques.",
+      "targetAttainment": 3.0
+    }
+  ],
+  "abcAnalysis": [
+    {
+      "unit": "Unit I",
+      "topic": "Descriptive Statistics",
+      "category": "A",
+      "importance": "High",
+      "studentPreparedness": "Numerical problems and detailed notes",
+      "remarks": "Covered with real datasets in class"
+    },
+    {
+      "unit": "Unit II",
+      "topic": "Hypothesis Testing (Type I/II errors, p-values)",
+      "category": "A",
+      "importance": "High",
+      "studentPreparedness": "Numerical question bank provided",
+      "remarks": "Conducted interactive simulations"
+    },
+    {
+      "unit": "Unit III",
+      "topic": "ANOVA and Non-parametric tests",
+      "category": "A",
+      "importance": "High",
+      "studentPreparedness": "Algorithm steps and Python coding sessions",
+      "remarks": "Extra tutorial class taken"
+    },
+    {
+      "unit": "Unit IV",
+      "topic": "Time Series Analysis & ARIMA",
+      "category": "B",
+      "importance": "Medium",
+      "studentPreparedness": "Practical demonstrations in computing lab",
+      "remarks": "Assignment given"
+    },
+    {
+      "unit": "Unit V",
+      "topic": "Data Visualization & Ethics",
+      "category": "C",
+      "importance": "Essential Awareness",
+      "studentPreparedness": "Case study discussions and presentations",
+      "remarks": "Project based evaluation"
+    }
+  ],
+  "bloomsTaxonomy": [
+    {
+      "unit": "Unit I",
+      "topic": "Overview of Data Science & Sampling",
+      "level": "Understand",
+      "coMapping": [
+        "CO1"
+      ]
+    },
+    {
+      "unit": "Unit II",
+      "topic": "Hypothesis Testing & Distribution stats",
+      "level": "Apply",
+      "coMapping": [
+        "CO2"
+      ]
+    },
+    {
+      "unit": "Unit III",
+      "topic": "ANOVA & Non-parametric Inference",
+      "level": "Analyze",
+      "coMapping": [
+        "CO3"
+      ]
+    },
+    {
+      "unit": "Unit IV & V",
+      "topic": "Model Evaluation & Data Storytelling",
+      "level": "Create",
+      "coMapping": [
+        "CO4"
+      ]
+    }
+  ],
+  "teachingActivities": {
+    "methodology": "Interactive lectures, Smart classroom presentations, Case studies, Hands-on statistical programming labs, Expert guest lectures, and Continuous Quality Improvement reviews.",
+    "smartClassroom": [
+      "Sampling Distributions & Central Limit Theorem simulation on interactive whiteboard",
+      "Time Series Decomposition demo with live Python Jupyter notebook"
+    ],
+    "practicalDemos": [
+      "Hypothesis testing (t-test, ANOVA) on real medical datasets in Computing Lab 3",
+      "Data Cleaning & Feature Engineering using Pandas & Seaborn"
+    ],
+    "caseStudies": [
+      "Predictive Analytics in Healthcare Patient Readmission",
+      "E-Commerce Customer Churn Analysis & Retention Strategy"
+    ],
+    "expertLectures": [
+      "Industry Trends in Machine Learning and Data Engineering by Er. Alok Mathur, Senior Data Architect"
+    ],
+    "assignments": [
+      "Assignment 1: Probability Distributions & Hypothesis Formulation (CO1, CO2)",
+      "Assignment 2: Non-parametric Tests & Data Storytelling Dashboards (CO3, CO4)"
+    ],
+    "revisionActivities": [
+      "Midterm Pre-Exam Doubt Clearing & Numerical Problem Solving (4 hours)",
+      "End-Semester Comprehensive Formula Revision & Mock Questions (6 hours)"
+    ]
+  },
+  "mapping": [
+    {
+      "coId": "CO1",
+      "PO1": 3,
+      "PO2": null,
+      "PO3": null,
+      "PO4": null,
+      "PO5": null,
+      "PO6": null,
+      "PO7": null,
+      "PO8": null,
+      "PO9": null,
+      "PO10": null,
+      "PO11": null,
+      "PO12": 3,
+      "PSO1": 2,
+      "PSO2": null,
+      "PSO3": 2,
+      "justification": "Applies mathematics and foundational engineering concepts to understand the data science workflow."
+    },
+    {
+      "coId": "CO2",
+      "PO1": null,
+      "PO2": 3,
+      "PO3": null,
+      "PO4": null,
+      "PO5": null,
+      "PO6": null,
+      "PO7": null,
+      "PO8": null,
+      "PO9": null,
+      "PO10": null,
+      "PO11": null,
+      "PO12": 3,
+      "PSO1": 3,
+      "PSO2": null,
+      "PSO3": 3,
+      "justification": "Identifies, formulates, and prepares structured and unstructured data to analyze complex problems."
+    },
+    {
+      "coId": "CO3",
+      "PO1": null,
+      "PO2": null,
+      "PO3": 3,
+      "PO4": null,
+      "PO5": null,
+      "PO6": null,
+      "PO7": null,
+      "PO8": null,
+      "PO9": null,
+      "PO10": null,
+      "PO11": null,
+      "PO12": 3,
+      "PSO1": null,
+      "PSO2": 3,
+      "PSO3": 3,
+      "justification": "Designs statistical and analytical solutions using predictive models to address real-world needs."
+    },
+    {
+      "coId": "CO4",
+      "PO1": null,
+      "PO2": null,
+      "PO3": null,
+      "PO4": 3,
+      "PO5": null,
+      "PO6": null,
+      "PO7": null,
+      "PO8": null,
+      "PO9": null,
+      "PO10": null,
+      "PO11": null,
+      "PO12": 3,
+      "PSO1": null,
+      "PSO2": 3,
+      "PSO3": 3,
+      "justification": "Conducts investigations on data distributions through exploratory visualization to derive valid conclusions."
+    }
+  ],
+  "assessments": [
+    {
+      "name": "Open Book Test (OBT)",
+      "type": "Direct",
+      "category": "Class Test",
+      "weight": 10,
+      "maxMarks": 20,
+      "coMaxMarks": {
+        "CO1": 5,
+        "CO2": 5,
+        "CO3": 5,
+        "CO4": 5
+      },
+      "studentMarks": [
+        {
+          "studentId": "24PCEAI001",
+          "studentName": "Student 01",
+          "obtainedMarks": 15.9,
+          "CO1": 4.0,
+          "CO2": 3.9,
+          "CO3": 3.7,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI002",
+          "studentName": "Student 02",
+          "obtainedMarks": 16.6,
+          "CO1": 4.3,
+          "CO2": 5.0,
+          "CO3": 3.8,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI003",
+          "studentName": "Student 03",
+          "obtainedMarks": 13.3,
+          "CO1": 2.3,
+          "CO2": 3.5,
+          "CO3": 3.0,
+          "CO4": 4.5
+        },
+        {
+          "studentId": "24PCEAI004",
+          "studentName": "Student 04",
+          "obtainedMarks": 14.6,
+          "CO1": 3.7,
+          "CO2": 3.4,
+          "CO3": 3.4,
+          "CO4": 4.1
+        },
+        {
+          "studentId": "24PCEAI005",
+          "studentName": "Student 05",
+          "obtainedMarks": 15.3,
+          "CO1": 4.8,
+          "CO2": 2.8,
+          "CO3": 3.8,
+          "CO4": 3.9
+        },
+        {
+          "studentId": "24PCEAI006",
+          "studentName": "Student 06",
+          "obtainedMarks": 12.0,
+          "CO1": 3.6,
+          "CO2": 3.8,
+          "CO3": 2.1,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI007",
+          "studentName": "Student 07",
+          "obtainedMarks": 17.2,
+          "CO1": 5.0,
+          "CO2": 4.0,
+          "CO3": 5.0,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI008",
+          "studentName": "Student 08",
+          "obtainedMarks": 15.2,
+          "CO1": 3.7,
+          "CO2": 4.0,
+          "CO3": 5.0,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI009",
+          "studentName": "Student 09",
+          "obtainedMarks": 15.6,
+          "CO1": 5.0,
+          "CO2": 3.0,
+          "CO3": 3.7,
+          "CO4": 3.9
+        },
+        {
+          "studentId": "24PCEAI010",
+          "studentName": "Student 10",
+          "obtainedMarks": 13.6,
+          "CO1": 3.7,
+          "CO2": 4.3,
+          "CO3": 2.4,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI011",
+          "studentName": "Student 11",
+          "obtainedMarks": 18.6,
+          "CO1": 5.0,
+          "CO2": 4.5,
+          "CO3": 4.1,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI012",
+          "studentName": "Student 12",
+          "obtainedMarks": 16.2,
+          "CO1": 4.7,
+          "CO2": 4.5,
+          "CO3": 2.9,
+          "CO4": 4.1
+        },
+        {
+          "studentId": "24PCEAI013",
+          "studentName": "Student 13",
+          "obtainedMarks": 15.5,
+          "CO1": 4.1,
+          "CO2": 5.0,
+          "CO3": 2.1,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI014",
+          "studentName": "Student 14",
+          "obtainedMarks": 16.2,
+          "CO1": 2.6,
+          "CO2": 5.0,
+          "CO3": 3.6,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI015",
+          "studentName": "Student 15",
+          "obtainedMarks": 15.0,
+          "CO1": 5.0,
+          "CO2": 4.4,
+          "CO3": 2.0,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI016",
+          "studentName": "Student 16",
+          "obtainedMarks": 12.8,
+          "CO1": 3.3,
+          "CO2": 4.5,
+          "CO3": 1.7,
+          "CO4": 3.3
+        },
+        {
+          "studentId": "24PCEAI017",
+          "studentName": "Student 17",
+          "obtainedMarks": 17.3,
+          "CO1": 4.5,
+          "CO2": 4.2,
+          "CO3": 3.6,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI018",
+          "studentName": "Student 18",
+          "obtainedMarks": 13.7,
+          "CO1": 3.2,
+          "CO2": 2.4,
+          "CO3": 4.1,
+          "CO4": 4.0
+        },
+        {
+          "studentId": "24PCEAI019",
+          "studentName": "Student 19",
+          "obtainedMarks": 16.5,
+          "CO1": 3.6,
+          "CO2": 4.3,
+          "CO3": 5.0,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI020",
+          "studentName": "Student 20",
+          "obtainedMarks": 16.7,
+          "CO1": 4.3,
+          "CO2": 4.3,
+          "CO3": 3.1,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI021",
+          "studentName": "Student 21",
+          "obtainedMarks": 13.6,
+          "CO1": 5.0,
+          "CO2": 2.4,
+          "CO3": 4.5,
+          "CO4": 1.7
+        },
+        {
+          "studentId": "24PCEAI022",
+          "studentName": "Student 22",
+          "obtainedMarks": 16.2,
+          "CO1": 4.3,
+          "CO2": 5.0,
+          "CO3": 3.1,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI023",
+          "studentName": "Student 23",
+          "obtainedMarks": 16.2,
+          "CO1": 4.4,
+          "CO2": 3.9,
+          "CO3": 4.4,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI024",
+          "studentName": "Student 24",
+          "obtainedMarks": 14.6,
+          "CO1": 5.0,
+          "CO2": 4.0,
+          "CO3": 2.4,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI025",
+          "studentName": "Student 25",
+          "obtainedMarks": 16.8,
+          "CO1": 3.6,
+          "CO2": 4.4,
+          "CO3": 4.5,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI026",
+          "studentName": "Student 26",
+          "obtainedMarks": 13.7,
+          "CO1": 3.6,
+          "CO2": 4.2,
+          "CO3": 1.9,
+          "CO4": 4.0
+        },
+        {
+          "studentId": "24PCEAI027",
+          "studentName": "Student 27",
+          "obtainedMarks": 16.3,
+          "CO1": 4.1,
+          "CO2": 4.9,
+          "CO3": 4.0,
+          "CO4": 3.3
+        },
+        {
+          "studentId": "24PCEAI028",
+          "studentName": "Student 28",
+          "obtainedMarks": 17.0,
+          "CO1": 4.9,
+          "CO2": 5.0,
+          "CO3": 3.5,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI029",
+          "studentName": "Student 29",
+          "obtainedMarks": 15.2,
+          "CO1": 4.5,
+          "CO2": 3.1,
+          "CO3": 5.0,
+          "CO4": 2.6
+        },
+        {
+          "studentId": "24PCEAI030",
+          "studentName": "Student 30",
+          "obtainedMarks": 16.6,
+          "CO1": 3.7,
+          "CO2": 3.9,
+          "CO3": 4.0,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI031",
+          "studentName": "Student 31",
+          "obtainedMarks": 15.9,
+          "CO1": 4.0,
+          "CO2": 4.1,
+          "CO3": 2.9,
+          "CO4": 4.9
+        },
+        {
+          "studentId": "24PCEAI032",
+          "studentName": "Student 32",
+          "obtainedMarks": 15.1,
+          "CO1": 3.8,
+          "CO2": 4.3,
+          "CO3": 3.3,
+          "CO4": 3.7
+        },
+        {
+          "studentId": "24PCEAI033",
+          "studentName": "Student 33",
+          "obtainedMarks": 12.8,
+          "CO1": 4.1,
+          "CO2": 3.2,
+          "CO3": 3.8,
+          "CO4": 1.7
+        },
+        {
+          "studentId": "24PCEAI034",
+          "studentName": "Student 34",
+          "obtainedMarks": 18.0,
+          "CO1": 4.5,
+          "CO2": 4.1,
+          "CO3": 4.7,
+          "CO4": 4.7
+        },
+        {
+          "studentId": "24PCEAI035",
+          "studentName": "Student 35",
+          "obtainedMarks": 16.7,
+          "CO1": 3.7,
+          "CO2": 5.0,
+          "CO3": 4.7,
+          "CO4": 3.3
+        },
+        {
+          "studentId": "24PCEAI036",
+          "studentName": "Student 36",
+          "obtainedMarks": 14.4,
+          "CO1": 3.5,
+          "CO2": 4.3,
+          "CO3": 3.0,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI037",
+          "studentName": "Student 37",
+          "obtainedMarks": 13.8,
+          "CO1": 3.3,
+          "CO2": 3.8,
+          "CO3": 2.5,
+          "CO4": 4.2
+        },
+        {
+          "studentId": "24PCEAI038",
+          "studentName": "Student 38",
+          "obtainedMarks": 17.2,
+          "CO1": 4.4,
+          "CO2": 5.0,
+          "CO3": 2.8,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI039",
+          "studentName": "Student 39",
+          "obtainedMarks": 15.1,
+          "CO1": 4.5,
+          "CO2": 4.3,
+          "CO3": 3.5,
+          "CO4": 2.8
+        },
+        {
+          "studentId": "24PCEAI040",
+          "studentName": "Student 40",
+          "obtainedMarks": 14.8,
+          "CO1": 2.9,
+          "CO2": 3.7,
+          "CO3": 4.0,
+          "CO4": 4.2
+        },
+        {
+          "studentId": "24PCEAI041",
+          "studentName": "Student 41",
+          "obtainedMarks": 15.5,
+          "CO1": 5.0,
+          "CO2": 3.8,
+          "CO3": 3.6,
+          "CO4": 3.1
+        },
+        {
+          "studentId": "24PCEAI042",
+          "studentName": "Student 42",
+          "obtainedMarks": 17.6,
+          "CO1": 5.0,
+          "CO2": 4.5,
+          "CO3": 4.3,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI043",
+          "studentName": "Student 43",
+          "obtainedMarks": 14.3,
+          "CO1": 4.7,
+          "CO2": 4.0,
+          "CO3": 2.9,
+          "CO4": 2.7
+        },
+        {
+          "studentId": "24PCEAI044",
+          "studentName": "Student 44",
+          "obtainedMarks": 15.2,
+          "CO1": 4.2,
+          "CO2": 5.0,
+          "CO3": 3.5,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI045",
+          "studentName": "Student 45",
+          "obtainedMarks": 15.1,
+          "CO1": 4.4,
+          "CO2": 4.6,
+          "CO3": 3.8,
+          "CO4": 2.3
+        },
+        {
+          "studentId": "24PCEAI046",
+          "studentName": "Student 46",
+          "obtainedMarks": 16.9,
+          "CO1": 5.0,
+          "CO2": 5.0,
+          "CO3": 4.4,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI047",
+          "studentName": "Student 47",
+          "obtainedMarks": 15.4,
+          "CO1": 3.8,
+          "CO2": 4.0,
+          "CO3": 3.3,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI048",
+          "studentName": "Student 48",
+          "obtainedMarks": 16.4,
+          "CO1": 3.4,
+          "CO2": 4.5,
+          "CO3": 5.0,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI049",
+          "studentName": "Student 49",
+          "obtainedMarks": 16.4,
+          "CO1": 5.0,
+          "CO2": 5.0,
+          "CO3": 3.3,
+          "CO4": 3.1
+        },
+        {
+          "studentId": "24PCEAI050",
+          "studentName": "Student 50",
+          "obtainedMarks": 16.9,
+          "CO1": 3.9,
+          "CO2": 5.0,
+          "CO3": 4.5,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI051",
+          "studentName": "Student 51",
+          "obtainedMarks": 11.4,
+          "CO1": 4.0,
+          "CO2": 4.7,
+          "CO3": 1.0,
+          "CO4": 1.7
+        },
+        {
+          "studentId": "24PCEAI052",
+          "studentName": "Student 52",
+          "obtainedMarks": 13.7,
+          "CO1": 4.1,
+          "CO2": 3.8,
+          "CO3": 3.8,
+          "CO4": 2.0
+        },
+        {
+          "studentId": "24PCEAI053",
+          "studentName": "Student 53",
+          "obtainedMarks": 13.4,
+          "CO1": 3.3,
+          "CO2": 3.9,
+          "CO3": 3.6,
+          "CO4": 2.6
+        },
+        {
+          "studentId": "24PCEAI054",
+          "studentName": "Student 54",
+          "obtainedMarks": 14.0,
+          "CO1": 3.9,
+          "CO2": 2.7,
+          "CO3": 4.0,
+          "CO4": 3.4
+        },
+        {
+          "studentId": "24PCEAI055",
+          "studentName": "Student 55",
+          "obtainedMarks": 17.5,
+          "CO1": 5.0,
+          "CO2": 4.4,
+          "CO3": 3.6,
+          "CO4": 4.5
+        },
+        {
+          "studentId": "24PCEAI056",
+          "studentName": "Student 56",
+          "obtainedMarks": 17.4,
+          "CO1": 4.1,
+          "CO2": 4.6,
+          "CO3": 5.0,
+          "CO4": 3.7
+        },
+        {
+          "studentId": "24PCEAI057",
+          "studentName": "Student 57",
+          "obtainedMarks": 13.4,
+          "CO1": 3.6,
+          "CO2": 4.1,
+          "CO3": 2.7,
+          "CO4": 3.0
+        },
+        {
+          "studentId": "24PCEAI058",
+          "studentName": "Student 58",
+          "obtainedMarks": 14.9,
+          "CO1": 3.8,
+          "CO2": 5.0,
+          "CO3": 3.1,
+          "CO4": 3.0
+        },
+        {
+          "studentId": "24PCEAI059",
+          "studentName": "Student 59",
+          "obtainedMarks": 16.2,
+          "CO1": 4.1,
+          "CO2": 3.7,
+          "CO3": 3.4,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI060",
+          "studentName": "Student 60",
+          "obtainedMarks": 16.0,
+          "CO1": 3.9,
+          "CO2": 4.3,
+          "CO3": 4.3,
+          "CO4": 3.5
+        }
+      ]
+    },
+    {
+      "name": "Continuous Assignments",
+      "type": "Direct",
+      "category": "Assignment",
+      "weight": 10,
+      "maxMarks": 20,
+      "coMaxMarks": {
+        "CO1": 5,
+        "CO2": 5,
+        "CO3": 5,
+        "CO4": 5
+      },
+      "studentMarks": [
+        {
+          "studentId": "24PCEAI001",
+          "studentName": "Student 01",
+          "obtainedMarks": 15.2,
+          "CO1": 4.2,
+          "CO2": 3.3,
+          "CO3": 4.1,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI002",
+          "studentName": "Student 02",
+          "obtainedMarks": 15.8,
+          "CO1": 4.6,
+          "CO2": 3.3,
+          "CO3": 3.7,
+          "CO4": 4.2
+        },
+        {
+          "studentId": "24PCEAI003",
+          "studentName": "Student 03",
+          "obtainedMarks": 15.6,
+          "CO1": 4.6,
+          "CO2": 3.5,
+          "CO3": 4.5,
+          "CO4": 3.0
+        },
+        {
+          "studentId": "24PCEAI004",
+          "studentName": "Student 04",
+          "obtainedMarks": 15.4,
+          "CO1": 4.2,
+          "CO2": 5.0,
+          "CO3": 3.3,
+          "CO4": 2.9
+        },
+        {
+          "studentId": "24PCEAI005",
+          "studentName": "Student 05",
+          "obtainedMarks": 18.0,
+          "CO1": 4.1,
+          "CO2": 4.6,
+          "CO3": 4.3,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI006",
+          "studentName": "Student 06",
+          "obtainedMarks": 16.9,
+          "CO1": 4.0,
+          "CO2": 4.4,
+          "CO3": 4.7,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI007",
+          "studentName": "Student 07",
+          "obtainedMarks": 15.7,
+          "CO1": 5.0,
+          "CO2": 4.3,
+          "CO3": 3.5,
+          "CO4": 2.9
+        },
+        {
+          "studentId": "24PCEAI008",
+          "studentName": "Student 08",
+          "obtainedMarks": 16.2,
+          "CO1": 4.1,
+          "CO2": 5.0,
+          "CO3": 3.6,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI009",
+          "studentName": "Student 09",
+          "obtainedMarks": 17.1,
+          "CO1": 5.0,
+          "CO2": 3.2,
+          "CO3": 4.6,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI010",
+          "studentName": "Student 10",
+          "obtainedMarks": 17.8,
+          "CO1": 4.4,
+          "CO2": 4.7,
+          "CO3": 4.9,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI011",
+          "studentName": "Student 11",
+          "obtainedMarks": 17.4,
+          "CO1": 4.4,
+          "CO2": 4.0,
+          "CO3": 4.0,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI012",
+          "studentName": "Student 12",
+          "obtainedMarks": 15.5,
+          "CO1": 4.2,
+          "CO2": 3.3,
+          "CO3": 4.2,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI013",
+          "studentName": "Student 13",
+          "obtainedMarks": 17.0,
+          "CO1": 4.1,
+          "CO2": 4.1,
+          "CO3": 5.0,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI014",
+          "studentName": "Student 14",
+          "obtainedMarks": 16.3,
+          "CO1": 3.8,
+          "CO2": 4.4,
+          "CO3": 5.0,
+          "CO4": 3.1
+        },
+        {
+          "studentId": "24PCEAI015",
+          "studentName": "Student 15",
+          "obtainedMarks": 18.3,
+          "CO1": 5.0,
+          "CO2": 5.0,
+          "CO3": 4.3,
+          "CO4": 4.0
+        },
+        {
+          "studentId": "24PCEAI016",
+          "studentName": "Student 16",
+          "obtainedMarks": 18.0,
+          "CO1": 4.5,
+          "CO2": 5.0,
+          "CO3": 3.9,
+          "CO4": 4.6
+        },
+        {
+          "studentId": "24PCEAI017",
+          "studentName": "Student 17",
+          "obtainedMarks": 16.1,
+          "CO1": 5.0,
+          "CO2": 3.4,
+          "CO3": 3.6,
+          "CO4": 4.1
+        },
+        {
+          "studentId": "24PCEAI018",
+          "studentName": "Student 18",
+          "obtainedMarks": 18.2,
+          "CO1": 4.8,
+          "CO2": 4.7,
+          "CO3": 3.8,
+          "CO4": 4.9
+        },
+        {
+          "studentId": "24PCEAI019",
+          "studentName": "Student 19",
+          "obtainedMarks": 14.5,
+          "CO1": 4.0,
+          "CO2": 3.8,
+          "CO3": 3.9,
+          "CO4": 2.8
+        },
+        {
+          "studentId": "24PCEAI020",
+          "studentName": "Student 20",
+          "obtainedMarks": 15.5,
+          "CO1": 4.6,
+          "CO2": 3.1,
+          "CO3": 4.3,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI021",
+          "studentName": "Student 21",
+          "obtainedMarks": 17.5,
+          "CO1": 5.0,
+          "CO2": 4.4,
+          "CO3": 3.1,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI022",
+          "studentName": "Student 22",
+          "obtainedMarks": 16.5,
+          "CO1": 4.4,
+          "CO2": 3.8,
+          "CO3": 4.4,
+          "CO4": 3.9
+        },
+        {
+          "studentId": "24PCEAI023",
+          "studentName": "Student 23",
+          "obtainedMarks": 17.6,
+          "CO1": 4.7,
+          "CO2": 4.1,
+          "CO3": 4.5,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI024",
+          "studentName": "Student 24",
+          "obtainedMarks": 15.3,
+          "CO1": 4.3,
+          "CO2": 3.3,
+          "CO3": 3.7,
+          "CO4": 4.0
+        },
+        {
+          "studentId": "24PCEAI025",
+          "studentName": "Student 25",
+          "obtainedMarks": 16.8,
+          "CO1": 5.0,
+          "CO2": 3.9,
+          "CO3": 4.7,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI026",
+          "studentName": "Student 26",
+          "obtainedMarks": 17.1,
+          "CO1": 4.4,
+          "CO2": 3.8,
+          "CO3": 4.6,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI027",
+          "studentName": "Student 27",
+          "obtainedMarks": 17.6,
+          "CO1": 3.7,
+          "CO2": 4.6,
+          "CO3": 4.3,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI028",
+          "studentName": "Student 28",
+          "obtainedMarks": 16.2,
+          "CO1": 4.3,
+          "CO2": 5.0,
+          "CO3": 2.7,
+          "CO4": 4.2
+        },
+        {
+          "studentId": "24PCEAI029",
+          "studentName": "Student 29",
+          "obtainedMarks": 17.0,
+          "CO1": 3.9,
+          "CO2": 4.3,
+          "CO3": 3.9,
+          "CO4": 4.9
+        },
+        {
+          "studentId": "24PCEAI030",
+          "studentName": "Student 30",
+          "obtainedMarks": 15.8,
+          "CO1": 4.3,
+          "CO2": 4.0,
+          "CO3": 3.2,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI031",
+          "studentName": "Student 31",
+          "obtainedMarks": 15.3,
+          "CO1": 5.0,
+          "CO2": 3.0,
+          "CO3": 2.9,
+          "CO4": 4.4
+        },
+        {
+          "studentId": "24PCEAI032",
+          "studentName": "Student 32",
+          "obtainedMarks": 15.9,
+          "CO1": 4.2,
+          "CO2": 4.1,
+          "CO3": 3.2,
+          "CO4": 4.4
+        },
+        {
+          "studentId": "24PCEAI033",
+          "studentName": "Student 33",
+          "obtainedMarks": 17.4,
+          "CO1": 4.3,
+          "CO2": 4.4,
+          "CO3": 4.8,
+          "CO4": 3.9
+        },
+        {
+          "studentId": "24PCEAI034",
+          "studentName": "Student 34",
+          "obtainedMarks": 14.0,
+          "CO1": 4.0,
+          "CO2": 4.0,
+          "CO3": 3.5,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI035",
+          "studentName": "Student 35",
+          "obtainedMarks": 14.6,
+          "CO1": 4.3,
+          "CO2": 4.0,
+          "CO3": 3.5,
+          "CO4": 2.8
+        },
+        {
+          "studentId": "24PCEAI036",
+          "studentName": "Student 36",
+          "obtainedMarks": 18.1,
+          "CO1": 4.8,
+          "CO2": 3.3,
+          "CO3": 5.0,
+          "CO4": 5.0
+        },
+        {
+          "studentId": "24PCEAI037",
+          "studentName": "Student 37",
+          "obtainedMarks": 16.7,
+          "CO1": 4.2,
+          "CO2": 5.0,
+          "CO3": 4.0,
+          "CO4": 3.5
+        },
+        {
+          "studentId": "24PCEAI038",
+          "studentName": "Student 38",
+          "obtainedMarks": 16.8,
+          "CO1": 4.2,
+          "CO2": 3.7,
+          "CO3": 5.0,
+          "CO4": 3.9
+        },
+        {
+          "studentId": "24PCEAI039",
+          "studentName": "Student 39",
+          "obtainedMarks": 14.5,
+          "CO1": 3.8,
+          "CO2": 3.9,
+          "CO3": 3.2,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI040",
+          "studentName": "Student 40",
+          "obtainedMarks": 16.2,
+          "CO1": 3.5,
+          "CO2": 4.3,
+          "CO3": 4.7,
+          "CO4": 3.7
+        },
+        {
+          "studentId": "24PCEAI041",
+          "studentName": "Student 41",
+          "obtainedMarks": 16.0,
+          "CO1": 4.7,
+          "CO2": 3.7,
+          "CO3": 4.5,
+          "CO4": 3.1
+        },
+        {
+          "studentId": "24PCEAI042",
+          "studentName": "Student 42",
+          "obtainedMarks": 16.0,
+          "CO1": 3.9,
+          "CO2": 4.0,
+          "CO3": 4.3,
+          "CO4": 3.8
+        },
+        {
+          "studentId": "24PCEAI043",
+          "studentName": "Student 43",
+          "obtainedMarks": 15.2,
+          "CO1": 4.2,
+          "CO2": 2.7,
+          "CO3": 4.0,
+          "CO4": 4.3
+        },
+        {
+          "studentId": "24PCEAI044",
+          "studentName": "Student 44",
+          "obtainedMarks": 13.6,
+          "CO1": 3.9,
+          "CO2": 2.9,
+          "CO3": 4.1,
+          "CO4": 2.7
+        },
+        {
+          "studentId": "24PCEAI045",
+          "studentName": "Student 45",
+          "obtainedMarks": 14.9,
+          "CO1": 4.2,
+          "CO2": 4.5,
+          "CO3": 3.5,
+          "CO4": 2.7
+        },
+        {
+          "studentId": "24PCEAI046",
+          "studentName": "Student 46",
+          "obtainedMarks": 15.3,
+          "CO1": 5.0,
+          "CO2": 3.5,
+          "CO3": 3.6,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI047",
+          "studentName": "Student 47",
+          "obtainedMarks": 15.3,
+          "CO1": 3.8,
+          "CO2": 3.2,
+          "CO3": 3.4,
+          "CO4": 4.9
+        },
+        {
+          "studentId": "24PCEAI048",
+          "studentName": "Student 48",
+          "obtainedMarks": 16.5,
+          "CO1": 3.8,
+          "CO2": 4.0,
+          "CO3": 4.2,
+          "CO4": 4.5
+        },
+        {
+          "studentId": "24PCEAI049",
+          "studentName": "Student 49",
+          "obtainedMarks": 16.7,
+          "CO1": 4.6,
+          "CO2": 4.8,
+          "CO3": 3.6,
+          "CO4": 3.7
+        },
+        {
+          "studentId": "24PCEAI050",
+          "studentName": "Student 50",
+          "obtainedMarks": 15.8,
+          "CO1": 3.8,
+          "CO2": 4.0,
+          "CO3": 4.6,
+          "CO4": 3.4
+        },
+        {
+          "studentId": "24PCEAI051",
+          "studentName": "Student 51",
+          "obtainedMarks": 15.1,
+          "CO1": 4.0,
+          "CO2": 4.2,
+          "CO3": 3.3,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI052",
+          "studentName": "Student 52",
+          "obtainedMarks": 13.9,
+          "CO1": 4.5,
+          "CO2": 3.7,
+          "CO3": 3.2,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI053",
+          "studentName": "Student 53",
+          "obtainedMarks": 14.3,
+          "CO1": 4.1,
+          "CO2": 3.9,
+          "CO3": 2.1,
+          "CO4": 4.2
+        },
+        {
+          "studentId": "24PCEAI054",
+          "studentName": "Student 54",
+          "obtainedMarks": 17.0,
+          "CO1": 4.9,
+          "CO2": 4.6,
+          "CO3": 5.0,
+          "CO4": 2.5
+        },
+        {
+          "studentId": "24PCEAI055",
+          "studentName": "Student 55",
+          "obtainedMarks": 15.5,
+          "CO1": 4.7,
+          "CO2": 4.8,
+          "CO3": 2.8,
+          "CO4": 3.2
+        },
+        {
+          "studentId": "24PCEAI056",
+          "studentName": "Student 56",
+          "obtainedMarks": 17.4,
+          "CO1": 4.9,
+          "CO2": 3.7,
+          "CO3": 4.3,
+          "CO4": 4.5
+        },
+        {
+          "studentId": "24PCEAI057",
+          "studentName": "Student 57",
+          "obtainedMarks": 17.4,
+          "CO1": 4.7,
+          "CO2": 4.2,
+          "CO3": 4.9,
+          "CO4": 3.6
+        },
+        {
+          "studentId": "24PCEAI058",
+          "studentName": "Student 58",
+          "obtainedMarks": 13.5,
+          "CO1": 3.8,
+          "CO2": 3.6,
+          "CO3": 3.4,
+          "CO4": 2.7
+        },
+        {
+          "studentId": "24PCEAI059",
+          "studentName": "Student 59",
+          "obtainedMarks": 14.3,
+          "CO1": 4.4,
+          "CO2": 4.5,
+          "CO3": 2.1,
+          "CO4": 3.3
+        },
+        {
+          "studentId": "24PCEAI060",
+          "studentName": "Student 60",
+          "obtainedMarks": 14.2,
+          "CO1": 5.0,
+          "CO2": 4.0,
+          "CO3": 3.6,
+          "CO4": 1.6
+        }
+      ]
+    },
+    {
+      "name": "Mid-Term Examination I",
+      "type": "Direct",
+      "category": "Midterm",
+      "weight": 30,
+      "maxMarks": 60,
+      "coMaxMarks": {
+        "CO1": 30,
+        "CO2": 30
+      },
+      "studentMarks": [
+        {
+          "studentId": "24PCEAI001",
+          "studentName": "Student 01",
+          "obtainedMarks": 47.3,
+          "CO1": 23.6,
+          "CO2": 23.7
+        },
+        {
+          "studentId": "24PCEAI002",
+          "studentName": "Student 02",
+          "obtainedMarks": 50.1,
+          "CO1": 28.0,
+          "CO2": 22.1
+        },
+        {
+          "studentId": "24PCEAI003",
+          "studentName": "Student 03",
+          "obtainedMarks": 46.1,
+          "CO1": 24.2,
+          "CO2": 21.9
+        },
+        {
+          "studentId": "24PCEAI004",
+          "studentName": "Student 04",
+          "obtainedMarks": 57.2,
+          "CO1": 27.6,
+          "CO2": 29.6
+        },
+        {
+          "studentId": "24PCEAI005",
+          "studentName": "Student 05",
+          "obtainedMarks": 47.5,
+          "CO1": 27.0,
+          "CO2": 20.5
+        },
+        {
+          "studentId": "24PCEAI006",
+          "studentName": "Student 06",
+          "obtainedMarks": 49.5,
+          "CO1": 25.5,
+          "CO2": 24.0
+        },
+        {
+          "studentId": "24PCEAI007",
+          "studentName": "Student 07",
+          "obtainedMarks": 53.5,
+          "CO1": 23.9,
+          "CO2": 29.6
+        },
+        {
+          "studentId": "24PCEAI008",
+          "studentName": "Student 08",
+          "obtainedMarks": 42.5,
+          "CO1": 24.9,
+          "CO2": 17.6
+        },
+        {
+          "studentId": "24PCEAI009",
+          "studentName": "Student 09",
+          "obtainedMarks": 56.4,
+          "CO1": 30.0,
+          "CO2": 26.4
+        },
+        {
+          "studentId": "24PCEAI010",
+          "studentName": "Student 10",
+          "obtainedMarks": 45.3,
+          "CO1": 20.0,
+          "CO2": 25.3
+        },
+        {
+          "studentId": "24PCEAI011",
+          "studentName": "Student 11",
+          "obtainedMarks": 50.5,
+          "CO1": 25.0,
+          "CO2": 25.5
+        },
+        {
+          "studentId": "24PCEAI012",
+          "studentName": "Student 12",
+          "obtainedMarks": 47.1,
+          "CO1": 21.5,
+          "CO2": 25.6
+        },
+        {
+          "studentId": "24PCEAI013",
+          "studentName": "Student 13",
+          "obtainedMarks": 51.2,
+          "CO1": 30.0,
+          "CO2": 21.2
+        },
+        {
+          "studentId": "24PCEAI014",
+          "studentName": "Student 14",
+          "obtainedMarks": 39.2,
+          "CO1": 18.5,
+          "CO2": 20.7
+        },
+        {
+          "studentId": "24PCEAI015",
+          "studentName": "Student 15",
+          "obtainedMarks": 38.9,
+          "CO1": 19.5,
+          "CO2": 19.4
+        },
+        {
+          "studentId": "24PCEAI016",
+          "studentName": "Student 16",
+          "obtainedMarks": 42.8,
+          "CO1": 22.9,
+          "CO2": 19.9
+        },
+        {
+          "studentId": "24PCEAI017",
+          "studentName": "Student 17",
+          "obtainedMarks": 44.7,
+          "CO1": 27.6,
+          "CO2": 17.1
+        },
+        {
+          "studentId": "24PCEAI018",
+          "studentName": "Student 18",
+          "obtainedMarks": 44.2,
+          "CO1": 24.0,
+          "CO2": 20.2
+        },
+        {
+          "studentId": "24PCEAI019",
+          "studentName": "Student 19",
+          "obtainedMarks": 47.5,
+          "CO1": 24.0,
+          "CO2": 23.5
+        },
+        {
+          "studentId": "24PCEAI020",
+          "studentName": "Student 20",
+          "obtainedMarks": 49.8,
+          "CO1": 24.5,
+          "CO2": 25.3
+        },
+        {
+          "studentId": "24PCEAI021",
+          "studentName": "Student 21",
+          "obtainedMarks": 41.8,
+          "CO1": 27.1,
+          "CO2": 14.7
+        },
+        {
+          "studentId": "24PCEAI022",
+          "studentName": "Student 22",
+          "obtainedMarks": 50.7,
+          "CO1": 20.7,
+          "CO2": 30.0
+        },
+        {
+          "studentId": "24PCEAI023",
+          "studentName": "Student 23",
+          "obtainedMarks": 43.3,
+          "CO1": 24.0,
+          "CO2": 19.3
+        },
+        {
+          "studentId": "24PCEAI024",
+          "studentName": "Student 24",
+          "obtainedMarks": 42.4,
+          "CO1": 22.7,
+          "CO2": 19.7
+        },
+        {
+          "studentId": "24PCEAI025",
+          "studentName": "Student 25",
+          "obtainedMarks": 51.5,
+          "CO1": 22.9,
+          "CO2": 28.6
+        },
+        {
+          "studentId": "24PCEAI026",
+          "studentName": "Student 26",
+          "obtainedMarks": 42.3,
+          "CO1": 22.1,
+          "CO2": 20.2
+        },
+        {
+          "studentId": "24PCEAI027",
+          "studentName": "Student 27",
+          "obtainedMarks": 44.8,
+          "CO1": 21.5,
+          "CO2": 23.3
+        },
+        {
+          "studentId": "24PCEAI028",
+          "studentName": "Student 28",
+          "obtainedMarks": 30.2,
+          "CO1": 18.6,
+          "CO2": 11.6
+        },
+        {
+          "studentId": "24PCEAI029",
+          "studentName": "Student 29",
+          "obtainedMarks": 42.8,
+          "CO1": 25.0,
+          "CO2": 17.8
+        },
+        {
+          "studentId": "24PCEAI030",
+          "studentName": "Student 30",
+          "obtainedMarks": 46.8,
+          "CO1": 22.1,
+          "CO2": 24.7
+        },
+        {
+          "studentId": "24PCEAI031",
+          "studentName": "Student 31",
+          "obtainedMarks": 40.8,
+          "CO1": 19.3,
+          "CO2": 21.5
+        },
+        {
+          "studentId": "24PCEAI032",
+          "studentName": "Student 32",
+          "obtainedMarks": 54.3,
+          "CO1": 30.0,
+          "CO2": 24.3
+        },
+        {
+          "studentId": "24PCEAI033",
+          "studentName": "Student 33",
+          "obtainedMarks": 51.4,
+          "CO1": 28.2,
+          "CO2": 23.2
+        },
+        {
+          "studentId": "24PCEAI034",
+          "studentName": "Student 34",
+          "obtainedMarks": 55.7,
+          "CO1": 27.2,
+          "CO2": 28.5
+        },
+        {
+          "studentId": "24PCEAI035",
+          "studentName": "Student 35",
+          "obtainedMarks": 57.8,
+          "CO1": 30.0,
+          "CO2": 27.8
+        },
+        {
+          "studentId": "24PCEAI036",
+          "studentName": "Student 36",
+          "obtainedMarks": 36.4,
+          "CO1": 19.6,
+          "CO2": 16.8
+        },
+        {
+          "studentId": "24PCEAI037",
+          "studentName": "Student 37",
+          "obtainedMarks": 47.6,
+          "CO1": 26.7,
+          "CO2": 20.9
+        },
+        {
+          "studentId": "24PCEAI038",
+          "studentName": "Student 38",
+          "obtainedMarks": 56.9,
+          "CO1": 30.0,
+          "CO2": 26.9
+        },
+        {
+          "studentId": "24PCEAI039",
+          "studentName": "Student 39",
+          "obtainedMarks": 43.6,
+          "CO1": 24.4,
+          "CO2": 19.2
+        },
+        {
+          "studentId": "24PCEAI040",
+          "studentName": "Student 40",
+          "obtainedMarks": 49.3,
+          "CO1": 24.1,
+          "CO2": 25.2
+        },
+        {
+          "studentId": "24PCEAI041",
+          "studentName": "Student 41",
+          "obtainedMarks": 44.4,
+          "CO1": 20.3,
+          "CO2": 24.1
+        },
+        {
+          "studentId": "24PCEAI042",
+          "studentName": "Student 42",
+          "obtainedMarks": 42.1,
+          "CO1": 25.0,
+          "CO2": 17.1
+        },
+        {
+          "studentId": "24PCEAI043",
+          "studentName": "Student 43",
+          "obtainedMarks": 44.3,
+          "CO1": 23.3,
+          "CO2": 21.0
+        },
+        {
+          "studentId": "24PCEAI044",
+          "studentName": "Student 44",
+          "obtainedMarks": 33.9,
+          "CO1": 19.6,
+          "CO2": 14.3
+        },
+        {
+          "studentId": "24PCEAI045",
+          "studentName": "Student 45",
+          "obtainedMarks": 50.2,
+          "CO1": 28.9,
+          "CO2": 21.3
+        },
+        {
+          "studentId": "24PCEAI046",
+          "studentName": "Student 46",
+          "obtainedMarks": 55.1,
+          "CO1": 30.0,
+          "CO2": 25.1
+        },
+        {
+          "studentId": "24PCEAI047",
+          "studentName": "Student 47",
+          "obtainedMarks": 52.2,
+          "CO1": 22.2,
+          "CO2": 30.0
+        },
+        {
+          "studentId": "24PCEAI048",
+          "studentName": "Student 48",
+          "obtainedMarks": 41.6,
+          "CO1": 24.7,
+          "CO2": 16.9
+        },
+        {
+          "studentId": "24PCEAI049",
+          "studentName": "Student 49",
+          "obtainedMarks": 52.7,
+          "CO1": 30.0,
+          "CO2": 22.7
+        },
+        {
+          "studentId": "24PCEAI050",
+          "studentName": "Student 50",
+          "obtainedMarks": 47.0,
+          "CO1": 30.0,
+          "CO2": 17.0
+        },
+        {
+          "studentId": "24PCEAI051",
+          "studentName": "Student 51",
+          "obtainedMarks": 41.2,
+          "CO1": 19.8,
+          "CO2": 21.4
+        },
+        {
+          "studentId": "24PCEAI052",
+          "studentName": "Student 52",
+          "obtainedMarks": 51.7,
+          "CO1": 29.1,
+          "CO2": 22.6
+        },
+        {
+          "studentId": "24PCEAI053",
+          "studentName": "Student 53",
+          "obtainedMarks": 50.4,
+          "CO1": 21.3,
+          "CO2": 29.1
+        },
+        {
+          "studentId": "24PCEAI054",
+          "studentName": "Student 54",
+          "obtainedMarks": 42.8,
+          "CO1": 24.4,
+          "CO2": 18.4
+        },
+        {
+          "studentId": "24PCEAI055",
+          "studentName": "Student 55",
+          "obtainedMarks": 50.1,
+          "CO1": 25.3,
+          "CO2": 24.8
+        },
+        {
+          "studentId": "24PCEAI056",
+          "studentName": "Student 56",
+          "obtainedMarks": 49.6,
+          "CO1": 21.5,
+          "CO2": 28.1
+        },
+        {
+          "studentId": "24PCEAI057",
+          "studentName": "Student 57",
+          "obtainedMarks": 52.6,
+          "CO1": 23.7,
+          "CO2": 28.9
+        },
+        {
+          "studentId": "24PCEAI058",
+          "studentName": "Student 58",
+          "obtainedMarks": 36.4,
+          "CO1": 20.4,
+          "CO2": 16.0
+        },
+        {
+          "studentId": "24PCEAI059",
+          "studentName": "Student 59",
+          "obtainedMarks": 37.1,
+          "CO1": 15.8,
+          "CO2": 21.3
+        },
+        {
+          "studentId": "24PCEAI060",
+          "studentName": "Student 60",
+          "obtainedMarks": 51.5,
+          "CO1": 30.0,
+          "CO2": 21.5
+        }
+      ]
+    },
+    {
+      "name": "Mid-Term Examination II",
+      "type": "Direct",
+      "category": "Midterm",
+      "weight": 30,
+      "maxMarks": 60,
+      "coMaxMarks": {
+        "CO3": 30,
+        "CO4": 30
+      },
+      "studentMarks": [
+        {
+          "studentId": "24PCEAI001",
+          "studentName": "Student 01",
+          "obtainedMarks": 51.2,
+          "CO3": 23.6,
+          "CO4": 27.6
+        },
+        {
+          "studentId": "24PCEAI002",
+          "studentName": "Student 02",
+          "obtainedMarks": 47.3,
+          "CO3": 24.3,
+          "CO4": 23.0
+        },
+        {
+          "studentId": "24PCEAI003",
+          "studentName": "Student 03",
+          "obtainedMarks": 48.9,
+          "CO3": 23.0,
+          "CO4": 25.9
+        },
+        {
+          "studentId": "24PCEAI004",
+          "studentName": "Student 04",
+          "obtainedMarks": 50.9,
+          "CO3": 24.9,
+          "CO4": 26.0
+        },
+        {
+          "studentId": "24PCEAI005",
+          "studentName": "Student 05",
+          "obtainedMarks": 37.4,
+          "CO3": 19.8,
+          "CO4": 17.6
+        },
+        {
+          "studentId": "24PCEAI006",
+          "studentName": "Student 06",
+          "obtainedMarks": 54.0,
+          "CO3": 27.7,
+          "CO4": 26.3
+        },
+        {
+          "studentId": "24PCEAI007",
+          "studentName": "Student 07",
+          "obtainedMarks": 51.6,
+          "CO3": 26.4,
+          "CO4": 25.2
+        },
+        {
+          "studentId": "24PCEAI008",
+          "studentName": "Student 08",
+          "obtainedMarks": 39.4,
+          "CO3": 23.6,
+          "CO4": 15.8
+        },
+        {
+          "studentId": "24PCEAI009",
+          "studentName": "Student 09",
+          "obtainedMarks": 41.9,
+          "CO3": 22.7,
+          "CO4": 19.2
+        },
+        {
+          "studentId": "24PCEAI010",
+          "studentName": "Student 10",
+          "obtainedMarks": 49.3,
+          "CO3": 25.0,
+          "CO4": 24.3
+        },
+        {
+          "studentId": "24PCEAI011",
+          "studentName": "Student 11",
+          "obtainedMarks": 47.4,
+          "CO3": 28.2,
+          "CO4": 19.2
+        },
+        {
+          "studentId": "24PCEAI012",
+          "studentName": "Student 12",
+          "obtainedMarks": 43.7,
+          "CO3": 24.8,
+          "CO4": 18.9
+        },
+        {
+          "studentId": "24PCEAI013",
+          "studentName": "Student 13",
+          "obtainedMarks": 43.5,
+          "CO3": 24.2,
+          "CO4": 19.3
+        },
+        {
+          "studentId": "24PCEAI014",
+          "studentName": "Student 14",
+          "obtainedMarks": 50.1,
+          "CO3": 24.8,
+          "CO4": 25.3
+        },
+        {
+          "studentId": "24PCEAI015",
+          "studentName": "Student 15",
+          "obtainedMarks": 47.0,
+          "CO3": 22.7,
+          "CO4": 24.3
+        },
+        {
+          "studentId": "24PCEAI016",
+          "studentName": "Student 16",
+          "obtainedMarks": 48.7,
+          "CO3": 19.3,
+          "CO4": 29.4
+        },
+        {
+          "studentId": "24PCEAI017",
+          "studentName": "Student 17",
+          "obtainedMarks": 24.0,
+          "CO3": 11.7,
+          "CO4": 12.3
+        },
+        {
+          "studentId": "24PCEAI018",
+          "studentName": "Student 18",
+          "obtainedMarks": 38.9,
+          "CO3": 20.0,
+          "CO4": 18.9
+        },
+        {
+          "studentId": "24PCEAI019",
+          "studentName": "Student 19",
+          "obtainedMarks": 56.5,
+          "CO3": 30.0,
+          "CO4": 26.5
+        },
+        {
+          "studentId": "24PCEAI020",
+          "studentName": "Student 20",
+          "obtainedMarks": 36.0,
+          "CO3": 24.4,
+          "CO4": 11.6
+        },
+        {
+          "studentId": "24PCEAI021",
+          "studentName": "Student 21",
+          "obtainedMarks": 42.0,
+          "CO3": 23.9,
+          "CO4": 18.1
+        },
+        {
+          "studentId": "24PCEAI022",
+          "studentName": "Student 22",
+          "obtainedMarks": 47.3,
+          "CO3": 26.3,
+          "CO4": 21.0
+        },
+        {
+          "studentId": "24PCEAI023",
+          "studentName": "Student 23",
+          "obtainedMarks": 36.1,
+          "CO3": 18.0,
+          "CO4": 18.1
+        },
+        {
+          "studentId": "24PCEAI024",
+          "studentName": "Student 24",
+          "obtainedMarks": 48.9,
+          "CO3": 18.9,
+          "CO4": 30.0
+        },
+        {
+          "studentId": "24PCEAI025",
+          "studentName": "Student 25",
+          "obtainedMarks": 48.2,
+          "CO3": 26.4,
+          "CO4": 21.8
+        },
+        {
+          "studentId": "24PCEAI026",
+          "studentName": "Student 26",
+          "obtainedMarks": 40.0,
+          "CO3": 25.8,
+          "CO4": 14.2
+        },
+        {
+          "studentId": "24PCEAI027",
+          "studentName": "Student 27",
+          "obtainedMarks": 43.6,
+          "CO3": 22.2,
+          "CO4": 21.4
+        },
+        {
+          "studentId": "24PCEAI028",
+          "studentName": "Student 28",
+          "obtainedMarks": 27.7,
+          "CO3": 12.8,
+          "CO4": 14.9
+        },
+        {
+          "studentId": "24PCEAI029",
+          "studentName": "Student 29",
+          "obtainedMarks": 38.7,
+          "CO3": 19.8,
+          "CO4": 18.9
+        },
+        {
+          "studentId": "24PCEAI030",
+          "studentName": "Student 30",
+          "obtainedMarks": 40.4,
+          "CO3": 13.4,
+          "CO4": 27.0
+        },
+        {
+          "studentId": "24PCEAI031",
+          "studentName": "Student 31",
+          "obtainedMarks": 48.4,
+          "CO3": 23.1,
+          "CO4": 25.3
+        },
+        {
+          "studentId": "24PCEAI032",
+          "studentName": "Student 32",
+          "obtainedMarks": 52.0,
+          "CO3": 26.0,
+          "CO4": 26.0
+        },
+        {
+          "studentId": "24PCEAI033",
+          "studentName": "Student 33",
+          "obtainedMarks": 32.3,
+          "CO3": 17.6,
+          "CO4": 14.7
+        },
+        {
+          "studentId": "24PCEAI034",
+          "studentName": "Student 34",
+          "obtainedMarks": 41.8,
+          "CO3": 22.5,
+          "CO4": 19.3
+        },
+        {
+          "studentId": "24PCEAI035",
+          "studentName": "Student 35",
+          "obtainedMarks": 42.6,
+          "CO3": 26.3,
+          "CO4": 16.3
+        },
+        {
+          "studentId": "24PCEAI036",
+          "studentName": "Student 36",
+          "obtainedMarks": 37.7,
+          "CO3": 21.1,
+          "CO4": 16.6
+        },
+        {
+          "studentId": "24PCEAI037",
+          "studentName": "Student 37",
+          "obtainedMarks": 39.4,
+          "CO3": 16.1,
+          "CO4": 23.3
+        },
+        {
+          "studentId": "24PCEAI038",
+          "studentName": "Student 38",
+          "obtainedMarks": 36.8,
+          "CO3": 14.4,
+          "CO4": 22.4
+        },
+        {
+          "studentId": "24PCEAI039",
+          "studentName": "Student 39",
+          "obtainedMarks": 39.4,
+          "CO3": 21.4,
+          "CO4": 18.0
+        },
+        {
+          "studentId": "24PCEAI040",
+          "studentName": "Student 40",
+          "obtainedMarks": 48.9,
+          "CO3": 23.7,
+          "CO4": 25.2
+        },
+        {
+          "studentId": "24PCEAI041",
+          "studentName": "Student 41",
+          "obtainedMarks": 46.4,
+          "CO3": 23.1,
+          "CO4": 23.3
+        },
+        {
+          "studentId": "24PCEAI042",
+          "studentName": "Student 42",
+          "obtainedMarks": 41.7,
+          "CO3": 23.4,
+          "CO4": 18.3
+        },
+        {
+          "studentId": "24PCEAI043",
+          "studentName": "Student 43",
+          "obtainedMarks": 47.0,
+          "CO3": 23.4,
+          "CO4": 23.6
+        },
+        {
+          "studentId": "24PCEAI044",
+          "studentName": "Student 44",
+          "obtainedMarks": 41.7,
+          "CO3": 17.1,
+          "CO4": 24.6
+        },
+        {
+          "studentId": "24PCEAI045",
+          "studentName": "Student 45",
+          "obtainedMarks": 42.4,
+          "CO3": 20.5,
+          "CO4": 21.9
+        },
+        {
+          "studentId": "24PCEAI046",
+          "studentName": "Student 46",
+          "obtainedMarks": 38.7,
+          "CO3": 15.6,
+          "CO4": 23.1
+        },
+        {
+          "studentId": "24PCEAI047",
+          "studentName": "Student 47",
+          "obtainedMarks": 40.9,
+          "CO3": 24.9,
+          "CO4": 16.0
+        },
+        {
+          "studentId": "24PCEAI048",
+          "studentName": "Student 48",
+          "obtainedMarks": 41.1,
+          "CO3": 22.7,
+          "CO4": 18.4
+        },
+        {
+          "studentId": "24PCEAI049",
+          "studentName": "Student 49",
+          "obtainedMarks": 42.6,
+          "CO3": 20.2,
+          "CO4": 22.4
+        },
+        {
+          "studentId": "24PCEAI050",
+          "studentName": "Student 50",
+          "obtainedMarks": 51.1,
+          "CO3": 21.1,
+          "CO4": 30.0
+        },
+        {
+          "studentId": "24PCEAI051",
+          "studentName": "Student 51",
+          "obtainedMarks": 41.4,
+          "CO3": 18.4,
+          "CO4": 23.0
+        },
+        {
+          "studentId": "24PCEAI052",
+          "studentName": "Student 52",
+          "obtainedMarks": 51.2,
+          "CO3": 28.0,
+          "CO4": 23.2
+        },
+        {
+          "studentId": "24PCEAI053",
+          "studentName": "Student 53",
+          "obtainedMarks": 30.9,
+          "CO3": 17.0,
+          "CO4": 13.9
+        },
+        {
+          "studentId": "24PCEAI054",
+          "studentName": "Student 54",
+          "obtainedMarks": 53.9,
+          "CO3": 28.0,
+          "CO4": 25.9
+        },
+        {
+          "studentId": "24PCEAI055",
+          "studentName": "Student 55",
+          "obtainedMarks": 43.9,
+          "CO3": 27.1,
+          "CO4": 16.8
+        },
+        {
+          "studentId": "24PCEAI056",
+          "studentName": "Student 56",
+          "obtainedMarks": 37.1,
+          "CO3": 19.3,
+          "CO4": 17.8
+        },
+        {
+          "studentId": "24PCEAI057",
+          "studentName": "Student 57",
+          "obtainedMarks": 33.6,
+          "CO3": 19.4,
+          "CO4": 14.2
+        },
+        {
+          "studentId": "24PCEAI058",
+          "studentName": "Student 58",
+          "obtainedMarks": 29.3,
+          "CO3": 15.3,
+          "CO4": 14.0
+        },
+        {
+          "studentId": "24PCEAI059",
+          "studentName": "Student 59",
+          "obtainedMarks": 42.7,
+          "CO3": 24.3,
+          "CO4": 18.4
+        },
+        {
+          "studentId": "24PCEAI060",
+          "studentName": "Student 60",
+          "obtainedMarks": 45.3,
+          "CO3": 16.9,
+          "CO4": 28.4
+        }
+      ]
+    },
+    {
+      "name": "RTU End Semester Examination (ESE)",
+      "type": "Direct",
+      "category": "University Exam",
+      "weight": 20,
+      "maxMarks": 100,
+      "coMaxMarks": {
+        "CO1": 25,
+        "CO2": 25,
+        "CO3": 25,
+        "CO4": 25
+      },
+      "studentMarks": [
+        {
+          "studentId": "24PCEAI001",
+          "studentName": "Student 01",
+          "obtainedMarks": 65.2,
+          "CO1": 21.5,
+          "CO2": 19.0,
+          "CO3": 13.4,
+          "CO4": 11.3
+        },
+        {
+          "studentId": "24PCEAI002",
+          "studentName": "Student 02",
+          "obtainedMarks": 64.3,
+          "CO1": 21.9,
+          "CO2": 14.4,
+          "CO3": 18.9,
+          "CO4": 9.1
+        },
+        {
+          "studentId": "24PCEAI003",
+          "studentName": "Student 03",
+          "obtainedMarks": 78.6,
+          "CO1": 21.4,
+          "CO2": 19.9,
+          "CO3": 19.2,
+          "CO4": 18.1
+        },
+        {
+          "studentId": "24PCEAI004",
+          "studentName": "Student 04",
+          "obtainedMarks": 66.4,
+          "CO1": 24.2,
+          "CO2": 18.2,
+          "CO3": 10.5,
+          "CO4": 13.5
+        },
+        {
+          "studentId": "24PCEAI005",
+          "studentName": "Student 05",
+          "obtainedMarks": 74.4,
+          "CO1": 22.5,
+          "CO2": 16.4,
+          "CO3": 16.2,
+          "CO4": 19.3
+        },
+        {
+          "studentId": "24PCEAI006",
+          "studentName": "Student 06",
+          "obtainedMarks": 72.9,
+          "CO1": 20.2,
+          "CO2": 14.8,
+          "CO3": 20.3,
+          "CO4": 17.6
+        },
+        {
+          "studentId": "24PCEAI007",
+          "studentName": "Student 07",
+          "obtainedMarks": 64.4,
+          "CO1": 10.9,
+          "CO2": 21.3,
+          "CO3": 18.8,
+          "CO4": 13.4
+        },
+        {
+          "studentId": "24PCEAI008",
+          "studentName": "Student 08",
+          "obtainedMarks": 83.1,
+          "CO1": 22.3,
+          "CO2": 18.6,
+          "CO3": 25.0,
+          "CO4": 17.2
+        },
+        {
+          "studentId": "24PCEAI009",
+          "studentName": "Student 09",
+          "obtainedMarks": 74.8,
+          "CO1": 14.8,
+          "CO2": 19.3,
+          "CO3": 15.7,
+          "CO4": 25.0
+        },
+        {
+          "studentId": "24PCEAI010",
+          "studentName": "Student 10",
+          "obtainedMarks": 75.5,
+          "CO1": 16.7,
+          "CO2": 22.9,
+          "CO3": 16.9,
+          "CO4": 19.0
+        },
+        {
+          "studentId": "24PCEAI011",
+          "studentName": "Student 11",
+          "obtainedMarks": 63.6,
+          "CO1": 13.2,
+          "CO2": 19.7,
+          "CO3": 17.5,
+          "CO4": 13.2
+        },
+        {
+          "studentId": "24PCEAI012",
+          "studentName": "Student 12",
+          "obtainedMarks": 74.2,
+          "CO1": 20.6,
+          "CO2": 22.5,
+          "CO3": 13.5,
+          "CO4": 17.6
+        },
+        {
+          "studentId": "24PCEAI013",
+          "studentName": "Student 13",
+          "obtainedMarks": 67.7,
+          "CO1": 16.8,
+          "CO2": 18.8,
+          "CO3": 15.3,
+          "CO4": 16.8
+        },
+        {
+          "studentId": "24PCEAI014",
+          "studentName": "Student 14",
+          "obtainedMarks": 65.0,
+          "CO1": 23.7,
+          "CO2": 17.6,
+          "CO3": 9.8,
+          "CO4": 13.9
+        },
+        {
+          "studentId": "24PCEAI015",
+          "studentName": "Student 15",
+          "obtainedMarks": 62.1,
+          "CO1": 21.2,
+          "CO2": 16.8,
+          "CO3": 11.7,
+          "CO4": 12.4
+        },
+        {
+          "studentId": "24PCEAI016",
+          "studentName": "Student 16",
+          "obtainedMarks": 84.0,
+          "CO1": 22.7,
+          "CO2": 20.5,
+          "CO3": 25.0,
+          "CO4": 15.8
+        },
+        {
+          "studentId": "24PCEAI017",
+          "studentName": "Student 17",
+          "obtainedMarks": 67.5,
+          "CO1": 19.0,
+          "CO2": 18.2,
+          "CO3": 17.9,
+          "CO4": 12.4
+        },
+        {
+          "studentId": "24PCEAI018",
+          "studentName": "Student 18",
+          "obtainedMarks": 62.6,
+          "CO1": 11.6,
+          "CO2": 19.2,
+          "CO3": 17.5,
+          "CO4": 14.3
+        },
+        {
+          "studentId": "24PCEAI019",
+          "studentName": "Student 19",
+          "obtainedMarks": 68.8,
+          "CO1": 22.8,
+          "CO2": 15.9,
+          "CO3": 19.3,
+          "CO4": 10.8
+        },
+        {
+          "studentId": "24PCEAI020",
+          "studentName": "Student 20",
+          "obtainedMarks": 83.1,
+          "CO1": 15.1,
+          "CO2": 21.5,
+          "CO3": 22.0,
+          "CO4": 24.5
+        },
+        {
+          "studentId": "24PCEAI021",
+          "studentName": "Student 21",
+          "obtainedMarks": 68.2,
+          "CO1": 19.6,
+          "CO2": 16.8,
+          "CO3": 22.3,
+          "CO4": 9.5
+        },
+        {
+          "studentId": "24PCEAI022",
+          "studentName": "Student 22",
+          "obtainedMarks": 69.5,
+          "CO1": 17.0,
+          "CO2": 15.6,
+          "CO3": 21.7,
+          "CO4": 15.2
+        },
+        {
+          "studentId": "24PCEAI023",
+          "studentName": "Student 23",
+          "obtainedMarks": 77.0,
+          "CO1": 15.8,
+          "CO2": 21.9,
+          "CO3": 16.3,
+          "CO4": 23.0
+        },
+        {
+          "studentId": "24PCEAI024",
+          "studentName": "Student 24",
+          "obtainedMarks": 69.1,
+          "CO1": 18.6,
+          "CO2": 15.4,
+          "CO3": 14.9,
+          "CO4": 20.2
+        },
+        {
+          "studentId": "24PCEAI025",
+          "studentName": "Student 25",
+          "obtainedMarks": 61.3,
+          "CO1": 15.0,
+          "CO2": 20.7,
+          "CO3": 13.9,
+          "CO4": 11.7
+        },
+        {
+          "studentId": "24PCEAI026",
+          "studentName": "Student 26",
+          "obtainedMarks": 67.9,
+          "CO1": 18.0,
+          "CO2": 16.2,
+          "CO3": 16.8,
+          "CO4": 16.9
+        },
+        {
+          "studentId": "24PCEAI027",
+          "studentName": "Student 27",
+          "obtainedMarks": 70.1,
+          "CO1": 19.2,
+          "CO2": 12.1,
+          "CO3": 20.0,
+          "CO4": 18.8
+        },
+        {
+          "studentId": "24PCEAI028",
+          "studentName": "Student 28",
+          "obtainedMarks": 64.4,
+          "CO1": 22.9,
+          "CO2": 15.3,
+          "CO3": 15.5,
+          "CO4": 10.7
+        },
+        {
+          "studentId": "24PCEAI029",
+          "studentName": "Student 29",
+          "obtainedMarks": 77.6,
+          "CO1": 21.7,
+          "CO2": 20.1,
+          "CO3": 16.0,
+          "CO4": 19.8
+        },
+        {
+          "studentId": "24PCEAI030",
+          "studentName": "Student 30",
+          "obtainedMarks": 60.9,
+          "CO1": 14.5,
+          "CO2": 15.6,
+          "CO3": 20.9,
+          "CO4": 9.9
+        },
+        {
+          "studentId": "24PCEAI031",
+          "studentName": "Student 31",
+          "obtainedMarks": 72.3,
+          "CO1": 18.4,
+          "CO2": 19.0,
+          "CO3": 13.2,
+          "CO4": 21.7
+        },
+        {
+          "studentId": "24PCEAI032",
+          "studentName": "Student 32",
+          "obtainedMarks": 79.4,
+          "CO1": 22.4,
+          "CO2": 19.8,
+          "CO3": 17.4,
+          "CO4": 19.8
+        },
+        {
+          "studentId": "24PCEAI033",
+          "studentName": "Student 33",
+          "obtainedMarks": 63.4,
+          "CO1": 15.8,
+          "CO2": 13.4,
+          "CO3": 19.2,
+          "CO4": 15.0
+        },
+        {
+          "studentId": "24PCEAI034",
+          "studentName": "Student 34",
+          "obtainedMarks": 66.4,
+          "CO1": 23.0,
+          "CO2": 9.7,
+          "CO3": 17.2,
+          "CO4": 16.5
+        },
+        {
+          "studentId": "24PCEAI035",
+          "studentName": "Student 35",
+          "obtainedMarks": 79.1,
+          "CO1": 25.0,
+          "CO2": 25.0,
+          "CO3": 17.3,
+          "CO4": 11.8
+        },
+        {
+          "studentId": "24PCEAI036",
+          "studentName": "Student 36",
+          "obtainedMarks": 66.6,
+          "CO1": 18.3,
+          "CO2": 8.8,
+          "CO3": 15.5,
+          "CO4": 24.0
+        },
+        {
+          "studentId": "24PCEAI037",
+          "studentName": "Student 37",
+          "obtainedMarks": 69.5,
+          "CO1": 18.6,
+          "CO2": 19.2,
+          "CO3": 18.1,
+          "CO4": 13.6
+        },
+        {
+          "studentId": "24PCEAI038",
+          "studentName": "Student 38",
+          "obtainedMarks": 56.4,
+          "CO1": 17.4,
+          "CO2": 13.5,
+          "CO3": 9.1,
+          "CO4": 16.4
+        },
+        {
+          "studentId": "24PCEAI039",
+          "studentName": "Student 39",
+          "obtainedMarks": 74.9,
+          "CO1": 19.2,
+          "CO2": 20.5,
+          "CO3": 17.2,
+          "CO4": 18.0
+        },
+        {
+          "studentId": "24PCEAI040",
+          "studentName": "Student 40",
+          "obtainedMarks": 67.0,
+          "CO1": 19.5,
+          "CO2": 19.2,
+          "CO3": 13.2,
+          "CO4": 15.1
+        },
+        {
+          "studentId": "24PCEAI041",
+          "studentName": "Student 41",
+          "obtainedMarks": 70.1,
+          "CO1": 22.9,
+          "CO2": 17.0,
+          "CO3": 18.4,
+          "CO4": 11.8
+        },
+        {
+          "studentId": "24PCEAI042",
+          "studentName": "Student 42",
+          "obtainedMarks": 61.1,
+          "CO1": 15.4,
+          "CO2": 18.0,
+          "CO3": 8.7,
+          "CO4": 19.0
+        },
+        {
+          "studentId": "24PCEAI043",
+          "studentName": "Student 43",
+          "obtainedMarks": 69.1,
+          "CO1": 23.0,
+          "CO2": 18.7,
+          "CO3": 13.6,
+          "CO4": 13.8
+        },
+        {
+          "studentId": "24PCEAI044",
+          "studentName": "Student 44",
+          "obtainedMarks": 58.2,
+          "CO1": 14.6,
+          "CO2": 12.0,
+          "CO3": 17.2,
+          "CO4": 14.4
+        },
+        {
+          "studentId": "24PCEAI045",
+          "studentName": "Student 45",
+          "obtainedMarks": 76.5,
+          "CO1": 22.8,
+          "CO2": 19.6,
+          "CO3": 15.1,
+          "CO4": 19.0
+        },
+        {
+          "studentId": "24PCEAI046",
+          "studentName": "Student 46",
+          "obtainedMarks": 62.5,
+          "CO1": 21.1,
+          "CO2": 17.4,
+          "CO3": 11.4,
+          "CO4": 12.6
+        },
+        {
+          "studentId": "24PCEAI047",
+          "studentName": "Student 47",
+          "obtainedMarks": 72.4,
+          "CO1": 16.3,
+          "CO2": 19.5,
+          "CO3": 11.6,
+          "CO4": 25.0
+        },
+        {
+          "studentId": "24PCEAI048",
+          "studentName": "Student 48",
+          "obtainedMarks": 56.5,
+          "CO1": 11.6,
+          "CO2": 15.9,
+          "CO3": 10.5,
+          "CO4": 18.5
+        },
+        {
+          "studentId": "24PCEAI049",
+          "studentName": "Student 49",
+          "obtainedMarks": 62.1,
+          "CO1": 21.2,
+          "CO2": 14.7,
+          "CO3": 15.5,
+          "CO4": 10.7
+        },
+        {
+          "studentId": "24PCEAI050",
+          "studentName": "Student 50",
+          "obtainedMarks": 59.5,
+          "CO1": 12.2,
+          "CO2": 23.1,
+          "CO3": 8.7,
+          "CO4": 15.5
+        },
+        {
+          "studentId": "24PCEAI051",
+          "studentName": "Student 51",
+          "obtainedMarks": 73.4,
+          "CO1": 21.2,
+          "CO2": 24.0,
+          "CO3": 13.7,
+          "CO4": 14.5
+        },
+        {
+          "studentId": "24PCEAI052",
+          "studentName": "Student 52",
+          "obtainedMarks": 59.9,
+          "CO1": 13.2,
+          "CO2": 14.5,
+          "CO3": 19.7,
+          "CO4": 12.5
+        },
+        {
+          "studentId": "24PCEAI053",
+          "studentName": "Student 53",
+          "obtainedMarks": 68.4,
+          "CO1": 23.4,
+          "CO2": 12.6,
+          "CO3": 13.8,
+          "CO4": 18.6
+        },
+        {
+          "studentId": "24PCEAI054",
+          "studentName": "Student 54",
+          "obtainedMarks": 57.6,
+          "CO1": 21.8,
+          "CO2": 15.6,
+          "CO3": 13.4,
+          "CO4": 6.8
+        },
+        {
+          "studentId": "24PCEAI055",
+          "studentName": "Student 55",
+          "obtainedMarks": 83.8,
+          "CO1": 19.6,
+          "CO2": 25.0,
+          "CO3": 19.4,
+          "CO4": 19.8
+        },
+        {
+          "studentId": "24PCEAI056",
+          "studentName": "Student 56",
+          "obtainedMarks": 82.1,
+          "CO1": 19.2,
+          "CO2": 25.0,
+          "CO3": 17.8,
+          "CO4": 20.1
+        },
+        {
+          "studentId": "24PCEAI057",
+          "studentName": "Student 57",
+          "obtainedMarks": 67.5,
+          "CO1": 23.8,
+          "CO2": 20.2,
+          "CO3": 7.4,
+          "CO4": 16.1
+        },
+        {
+          "studentId": "24PCEAI058",
+          "studentName": "Student 58",
+          "obtainedMarks": 62.8,
+          "CO1": 17.4,
+          "CO2": 16.0,
+          "CO3": 11.3,
+          "CO4": 18.1
+        },
+        {
+          "studentId": "24PCEAI059",
+          "studentName": "Student 59",
+          "obtainedMarks": 63.5,
+          "CO1": 21.0,
+          "CO2": 14.7,
+          "CO3": 18.9,
+          "CO4": 8.9
+        },
+        {
+          "studentId": "24PCEAI060",
+          "studentName": "Student 60",
+          "obtainedMarks": 70.8,
+          "CO1": 23.5,
+          "CO2": 19.0,
+          "CO3": 10.5,
+          "CO4": 17.8
+        }
+      ]
+    }
+  ],
+  "attainmentConfig": {
+    "directWeightage": 80,
+    "indirectWeightage": 20,
+    "targetAttainment": 70,
+    "passingThreshold": 60,
+    "level1Threshold": 40,
+    "level2Threshold": 60,
+    "level3Threshold": 70
+  },
+  "indirectAttainment": {
+    "CO1": 75,
+    "CO2": 72,
+    "CO3": 78,
+    "CO4": 70
+  },
+  "gapActions": [
+    {
+      "gap": "Coding and Numerical part in ANOVA and Time Series needs more practice.",
+      "reason": "Students found mathematical derivation and multi-variate indexing challenging in timed examinations.",
+      "action": "Extra classes for coding in Python will be scheduled with hands-on practice problems.",
+      "timeline": "Next Semester (Aug-Sep 2026)",
+      "responsibility": "Course Faculty & Lab Instructor"
+    },
+    {
+      "gap": "Performance drop observed in CO3 and CO4 during University End-Semester Examination.",
+      "reason": "Students struggled with descriptive scenario questions requiring synthesis of multiple algorithms.",
+      "action": "Introduce model question papers, case-study assignments, and pre-exam mock tests.",
+      "timeline": "Prior to University Examinations",
+      "responsibility": "Subject Teacher"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Hospital Patient Mortality & Readmission Prediction",
+      "groupMembers": [
+        "24PCEAI001",
+        "24PCEAI002",
+        "24PCEAI003",
+        "24PCEAI004"
+      ],
+      "mappedCOs": [
+        "CO3",
+        "CO4"
+      ],
+      "marks": 19
+    },
+    {
+      "title": "Stock Price Volatility Forecasting with ARIMA & GARCH",
+      "groupMembers": [
+        "24PCEAI005",
+        "24PCEAI006",
+        "24PCEAI007"
+      ],
+      "mappedCOs": [
+        "CO2",
+        "CO3",
+        "CO4"
+      ],
+      "marks": 18
+    },
+    {
+      "title": "Customer Segmentation using K-Means and RFM Analysis",
+      "groupMembers": [
+        "24PCEAI008",
+        "24PCEAI009",
+        "24PCEAI010",
+        "24PCEAI011"
+      ],
+      "mappedCOs": [
+        "CO1",
+        "CO2",
+        "CO4"
+      ],
+      "marks": 20
+    }
+  ],
+  "finalComments": {
+    "facultyObservations": "Students demonstrated strong engagement in foundational Data Science concepts and Python implementations. Performance in internal assessments (Midterm I & II) was excellent, with strong attainment in CO1 and CO2.",
+    "cqiComments": "Continuous Quality Improvement requires deepening practical statistical modeling. We will integrate Google Colab worksheets directly into regular lectures and conduct weekly coding sprints.",
+    "remedialActivities": "Conducted 4 hours of dedicated doubt clearing sessions on ANOVA, non-parametric tests, and ARIMA diagnostics. Provided comprehensive solved numerical question banks.",
+    "suggestionsForNext": "Recommend setting up a dedicated AI/Data Science hardware laboratory and expanding the syllabus to include an introduction to Large Language Model data pipelines."
+  }
+}

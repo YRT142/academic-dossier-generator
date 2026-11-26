@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Dossier Template - Academic Dossier Generator</title>
+  <style>
+    /* Academic Course Dossier - Print and Screen Stylesheet */
+    @page {
+      size: A4 portrait;
+      margin: 18mm 15mm 20mm 15mm;
+    }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #1a202c;
+      background: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .dossier-container {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24mm 20mm;
+    }
+    .print-bar {
+      position: sticky;
+      top: 0;
+      background: #1a365d;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      z-index: 100;
+    }
+    .btn-print {
+      background: #3182ce;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #2b6cb0; }
+    .cover-page {
+      text-align: center;
+      padding: 40px 20px 60px;
+      border: 3px double #2b6cb0;
+      margin-bottom: 40px;
+    }
+    .inst-title {
+      font-size: 20pt;
+      font-weight: 800;
+      color: #1a365d;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .dept-title {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #2b6cb0;
+      margin-bottom: 24px;
+    }
+    .report-title {
+      font-size: 22pt;
+      font-weight: 800;
+      color: #2d3748;
+      border-top: 2px solid #e2e8f0;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 16px 0;
+      margin: 24px 0;
+      letter-spacing: 1px;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    .meta-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e0;
+      font-size: 10.5pt;
+    }
+    .meta-table td.label {
+      background: #edf2f7;
+      font-weight: 700;
+      width: 35%;
+      color: #2d3748;
+    }
+    .section-title {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #1a365d;
+      border-bottom: 2px solid #3182ce;
+      padding-bottom: 6px;
+      margin: 32px 0 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 10pt;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e0;
+      padding: 7px 10px;
+      text-align: left;
+    }
+    .data-table th {
+      background: #2b6cb0;
+      color: white;
+      font-weight: 700;
+    }
+    .data-table tr:nth-child(even) {
+      background: #f7fafc;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+      margin-top: 30px;
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .dossier-container { box-shadow: none; padding: 0; max-width: 100%; }
+      .print-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="print-bar">
+    <span>Academic Course Dossier Template</span>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
+
+  <div class="dossier-container">
+    <!-- Cover Page -->
+    <div class="cover-page">
+      <div class="inst-title">{{INSTITUTION_NAME}}</div>
+      <div class="dept-title">{{DEPARTMENT}}</div>
+      <div class="report-title">COURSE DOSSIER</div>
+      
+      <table class="meta-table">
+        <tr><td class="label">Course Name</td><td>{{COURSE_NAME}}</td></tr>
+        <tr><td class="label">Course Code</td><td>{{COURSE_CODE}}</td></tr>
+        <tr><td class="label">Academic Session</td><td>{{ACADEMIC_SESSION}}</td></tr>
+        <tr><td class="label">Branch &amp; Semester</td><td>{{BRANCH}} - Sem {{SEMESTER}}</td></tr>
+        <tr><td class="label">Course Faculty</td><td>{{FACULTY_NAME}} ({{FACULTY_DESIGNATION}})</td></tr>
+        <tr><td class="label">Total Students Enrolled</td><td>{{TOTAL_STUDENTS}}</td></tr>
+        <tr><td class="label">Date of Dossier</td><td>{{DATE_OF_REPORT}}</td></tr>
+      </table>
+    </div>
+
+    <!-- Section 1: Course Outcomes -->
+    <h2 class="section-title">1. Course Outcomes (COs)</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:15%">CO Identifier</th>
+          <th>Course Outcome Statement</th>
+          <th style="width:20%">Target Attainment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Loop over COs -->
+        <tr>
+          <td><strong>CO1</strong></td>
+          <td>{{CO_DESCRIPTION}}</td>
+          <td>{{CO_TARGET}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- Section 2: CO-PO-PSO Mapping Matrix -->
+    <h2 class="section-title">2. CO-PO-PSO Mapping Matrix</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>CO</th>
+          <th>PO1</th><th>PO2</th><th>PO3</th><th>PO4</th><th>PO5</th><th>PO6</th>
+          <th>PO7</th><th>PO8</th><th>PO9</th><th>PO10</th><th>PO11</th><th>PO12</th>
+          <th>PSO1</th><th>PSO2</th><th>PSO3</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Matrix rows -->
+      </tbody>
+    </table>
+
+    <!-- Section 3: Attainment Analysis -->
+    <h2 class="section-title">3. Course Outcome Attainment &amp; Gap Analysis</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>CO</th>
+          <th>Direct Attainment (%)</th>
+          <th>Indirect Attainment (%)</th>
+          <th>Overall Attained (%)</th>
+          <th>Target (%)</th>
+          <th>Attainment Level</th>
+          <th>Gap (%)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Attainment table rows -->
+      </tbody>
+    </table>
+
+    <!-- Section 4: Continuous Quality Improvement -->
+    <h2 class="section-title">4. Remedial Actions &amp; CQI</h2>
+    <p><strong>Faculty Observations:</strong> {{FACULTY_OBSERVATIONS}}</p>
+    <p><strong>Remedial Activities:</strong> {{REMEDIAL_ACTIVITIES}}</p>
+    <p><strong>CQI Recommendations:</strong> {{CQI_COMMENTS}}</p>
+  </div>
+
+</body>
+</html>
